@@ -607,20 +607,42 @@ document.getElementById('year').textContent = new Date().getFullYear();
   var form = document.getElementById('demo-form');
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
+  function track(evt, extra){
+    window.dataLayer = window.dataLayer || [];
+    var d = { event: evt, form_id: 'demo-form' };
+    for (var k in extra) d[k] = extra[k];
+    window.dataLayer.push(d);
+  }
+  // form_start: first time someone types or picks in this form
+  var started = false;
+  form.addEventListener('input', function(){
+    if (started) return;
+    started = true;
+    track('form_start');
+  });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     button.disabled = true; button.textContent = 'Sending…';
     status.className = 'status'; status.textContent = '';
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function(res){
-        if (!res.ok) throw new Error('Request failed');
+        if (res.ok) return res;
+        // Read Formspree's error code, if it sent one
+        return res.json().catch(function(){ return {}; }).then(function(body){
+          var code = body && body.errors && body.errors[0] && body.errors[0].code;
+          var err = new Error('Request failed');
+          err.reason = 'http_' + res.status + (code ? '_' + code : '');
+          throw err;
+        });
+      })
+      .then(function(){
         form.reset();
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'form_submit', form_id: 'demo-form' });
+        track('form_submit');
         status.className = 'status ok';
         status.textContent = "Thanks — your message was sent. We'll be in touch shortly.";
       })
-      .catch(function(){
+      .catch(function(err){
+        track('form_error', { error_reason: (err && err.reason) || 'network' });
         status.className = 'status err';
         status.textContent = 'Your message could not be sent. Please try again, or email info@achdefender.com.';
       })
