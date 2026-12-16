@@ -15,7 +15,7 @@
 <meta name="description" content="Nacha’s 2026 fraud monitoring rule in plain English for payroll bureaus: who’s covered, what’s required, what your bank will ask for, and a free checklist.">
 <link rel="canonical" href="https://www.achdefender.com/nacha-fraud-monitoring-payroll">
 <meta property="og:title" content="Nacha fraud monitoring for payroll bureaus, in plain English">
-<meta property="og:description" content="Who the 2026 rule covers, what it requires, what your bank will ask to see, and a free 20-point checklist.">
+<meta property="og:description" content="Who the 2026 rule covers, what it requires, what your bank will ask to see, and a free 22-point checklist.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.achdefender.com/nacha-fraud-monitoring-payroll">
 <meta property="og:site_name" content="ACH Defender">
@@ -32,7 +32,7 @@
    "@type": "Article",
    "@id": "https://www.achdefender.com/nacha-fraud-monitoring-payroll#article",
    "headline": "Nacha’s fraud monitoring rule, in plain English, for payroll bureaus",
-   "description": "Who the 2026 Nacha fraud monitoring rule covers, what it requires of payroll service bureaus, what banks ask to see, and a 20-point checklist.",
+   "description": "Who the 2026 Nacha fraud monitoring rule covers, what it requires of payroll service bureaus, what banks ask to see, and a 22-point checklist.",
    "datePublished": "2026-12-16",
    "dateModified": "2026-12-16",
    "mainEntityOfPage": "https://www.achdefender.com/nacha-fraud-monitoring-payroll",
@@ -51,7 +51,7 @@
    "@type": "FAQPage",
    "mainEntity": [
     {"@type": "Question", "name": "Does the Nacha fraud monitoring rule apply to small payroll bureaus?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since Phase 2 took effect on June 22, 2026, the rule applies to every non-consumer Originator, Third-Party Sender and Third-Party Service Provider, regardless of volume. A payroll bureau that sends client files to its bank is typically a Third-Party Sender."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since Phase 2 took effect on June 22, 2026, the rule applies to every non-consumer Originator, Third-Party Sender and Third-Party Service Provider, regardless of volume. A payroll bureau that sends client files to its bank is often a Third-Party Sender."}},
     {"@type": "Question", "name": "Do I have to screen every ACH entry?",
      "acceptedAnswer": {"@type": "Answer", "text": "No. The rule is risk-based. It does not require screening every entry individually or using a specific tool. But Nacha says a risk-based approach cannot be used to conclude that no monitoring is needed; at a minimum, you should assess which activity is higher risk."}},
     {"@type": "Question", "name": "Do I have to check entries before I send the file?",
@@ -361,30 +361,6 @@ td .none{color:#9AA39C}
 .tps-note{margin-top:36px;padding-top:28px;border-top:2px solid var(--mint);display:grid;grid-template-columns:44px 1fr;gap:16px;font-size:19px;line-height:1.5;color:var(--mint)}
 .tps-note::before{content:"→";font-size:20px}
 
-.prose-sec{padding:112px 0 0}
-.prose-sec .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px;align-items:start}
-.prose-sec .intro{position:sticky;top:110px}
-.prose-sec .intro p{margin-top:18px;color:var(--muted);font-size:18px;max-width:340px}
-.term{margin:0 0 8px;padding:28px 0 0;border-top:1px solid var(--ink)}
-.term h3{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 10px}
-.term p{color:var(--muted);max-width:640px}
-.term p+p{margin-top:12px}
-.term ul{margin:14px 0 0;padding:0;list-style:none}
-.term li{position:relative;padding:12px 0 12px 28px;border-bottom:1px solid var(--line);color:var(--muted)}
-.term li:last-child{border-bottom:0}
-.term li::before{content:"";position:absolute;left:2px;top:22px;width:12px;height:1.5px;background:var(--forest)}
-.term li.no::before{background:var(--line-2)}
-.term + .term{margin-top:32px}
-.term strong{color:var(--ink);font-weight:600}
-.example{margin-top:18px;padding:18px 22px;border-left:3px solid var(--forest);background:var(--paper);border-radius:0 12px 12px 0;color:var(--text);font-size:16px}
-
-.bank-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:b}
-.bank-list li{counter-increment:b;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.bank-list li::before{content:counter(b);font-family:var(--serif);font-size:30px;line-height:1;color:var(--forest)}
-.bank-list strong{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
-.bank-list span{color:var(--muted)}
-.bank-foot{margin-top:22px;color:var(--muted)}
-
 .fit{margin-top:112px;background:var(--sand);padding:88px 0}
 .fit .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}
 .fit h2 em{color:var(--forest)}
@@ -430,8 +406,8 @@ td .none{color:#9AA39C}
 .sources p{max-width:680px}
 
 @media (max-width:1100px){
-  .n-hero .wrap,.prose-sec .wrap,.fit .wrap,.faq .wrap,.sources .wrap{grid-template-columns:1fr;gap:40px}
-  .dl-card,.prose-sec .intro{position:static}
+  .n-hero .wrap,.fit .wrap,.faq .wrap,.sources .wrap{grid-template-columns:1fr;gap:40px}
+  .dl-card{position:static}
   .dl-card{max-width:560px}
 }
 @media (max-width:860px){
@@ -442,13 +418,84 @@ td .none{color:#9AA39C}
   .phase-table th,.phase-table td{display:block;border:0;padding:4px 0}
   .phase-table tbody th{width:auto}
   .phase-table td::before{content:attr(data-label);display:block;font-family:var(--serif);font-size:22px;color:var(--mint);margin-top:8px}
-  .prose-sec{padding:72px 0 0}
   .fit{margin-top:72px;padding:56px 0}
   .results-row{grid-template-columns:1fr;gap:8px}
   .faq{padding:72px 0}
   .faq-list details p{padding-right:0}
   .n-cta{padding:64px 0}
 }
+
+/* Rule + bank sections (v2) */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:48px}
+.sec-head p{color:var(--muted);font-size:18px;max-width:480px}
+.rule-sec{padding:112px 0 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.compare .col{padding:32px 40px 36px 0}
+.compare .col-no{padding:32px 0 36px 40px;border-left:1px solid var(--line)}
+.compare h3{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:var(--ink);margin:0 0 18px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%}
+.col-yes .mark{background:#E3EDE3;color:var(--forest)}
+.col-no .mark{background:#EEE8DA;color:#7C7462}
+.compare ul{list-style:none;margin:0;padding:0}
+.compare li{padding:10px 0;color:var(--muted)}
+.compare li strong{color:var(--ink);font-weight:600}
+.col-no li strong{font-weight:500}
+.col-note{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2);font-size:15px;color:var(--ink)}
+
+.pretenses{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;padding:64px 0}
+.pretenses h3,.payroll-desc h3{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 12px}
+.pretenses-text p{color:var(--muted);max-width:460px}
+.pretenses-text p+p{margin-top:12px}
+.pretenses-text strong{color:var(--ink);font-weight:600}
+.email{margin:0}
+.email-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 24px 48px -30px rgba(15,36,25,.35);transform:rotate(-.6deg)}
+.email-meta{font-size:14px;color:var(--ink);border-bottom:1px solid #ECE5D5;padding-bottom:12px;margin-bottom:14px}
+.email-meta div{display:grid;grid-template-columns:64px 1fr;padding:2px 0}
+.email-meta span{color:var(--muted)}
+.email-card > p{font-size:16px;color:var(--text);line-height:1.55}
+.flags{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed #E3D9C3;display:grid;gap:8px}
+.flags li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--red)}
+.flags b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;height:22px;border-radius:50%;background:#FDF1EF;border:1px solid #E88F85;font-size:12px;font-weight:600}
+.email figcaption{margin-top:14px;font-size:13px;color:var(--muted)}
+
+.payroll-desc{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:32px 36px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.payroll-desc p{color:var(--muted);max-width:640px}
+.field-visual{display:flex;gap:4px}
+.field-visual span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:38px;border-radius:6px;background:#fff;border:1px solid var(--line-2);font-family:var(--sans);font-weight:600;font-size:16px;color:var(--forest)}
+.field-visual .blank{border-style:dashed;background:transparent}
+
+.bank-sec{padding:112px 0 0}
+.bank-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.bank-grid li{padding:28px 32px 32px 0;border-bottom:1px solid var(--line)}
+.bank-grid li:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.bank-grid .n{display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--forest);margin-bottom:14px}
+.bank-grid h3{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.bank-grid p{color:var(--muted);font-size:16px}
+.bank-foot{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:28px}
+.bank-foot p{color:var(--muted)}
+.bank-foot a{font-weight:500;white-space:nowrap}
+
+@media (max-width:1100px){
+  .pretenses{grid-template-columns:1fr;gap:36px}
+  .bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bank-grid li:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .bank-grid li:nth-child(2n){padding-left:28px;border-left:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+  .rule-sec,.bank-sec{padding:72px 0 0}
+  .compare{grid-template-columns:1fr}
+  .compare .col,.compare .col-no{padding:24px 0}
+  .compare .col-no{border-left:0;border-top:1px solid var(--line)}
+  .pretenses{padding:48px 0}
+  .email-card{transform:none}
+  .payroll-desc{grid-template-columns:1fr;gap:20px;padding:24px 20px}
+  .field-visual span{width:24px;height:34px;font-size:14px}
+  .bank-grid{grid-template-columns:1fr}
+  .bank-grid li,.bank-grid li:nth-child(2n){padding:22px 0;border-left:0}
+  .bank-grid .n{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.email-card{transform:none}}
 </style>
 </head>
 <body>
@@ -477,7 +524,7 @@ td .none{color:#9AA39C}
     <div>
       <p class="sub">Nacha fraud monitoring for payroll service bureaus</p>
       <h1>Nacha’s fraud monitoring rule, in plain English, <em>for payroll bureaus.</em></h1>
-      <p class="lead">Since June 22, 2026, every payroll bureau that sends ACH files, whatever its size, is expected to have a written, risk-based fraud monitoring process and to review it at least once a year. Here’s what the rule asks for, what your bank is likely to ask to see, and a free checklist to get your procedures on paper.</p>
+      <p class="lead">Since June 22, 2026, every payroll bureau that sends ACH files, whatever its size, is expected to have risk-based fraud monitoring processes and procedures and to review them at least once a year. Here’s what the rule asks for, what your bank is likely to ask to see, and a free checklist to get your procedures on paper.</p>
       <p class="updated"><b>Updated December 2026</b> · By The ACH Defender Team · 5-minute read</p>
     </div>
 
@@ -486,7 +533,7 @@ td .none{color:#9AA39C}
         <div class="doc-thumb" aria-hidden="true"></div>
         <div>
           <h2 id="dl-title">Nacha Fraud Monitoring Checklist for Payroll Bureaus</h2>
-          <p>20 controls you can tick off, what your bank will ask for, and the rule on one page. Free PDF.</p>
+          <p>22 controls you can tick off, what your bank will ask for, and the rule on one page. Free PDF.</p>
         </div>
       </div>
       <form id="dl-form" action="https://formspree.io/f/xvkgrwrp" method="POST">
@@ -519,63 +566,89 @@ td .none{color:#9AA39C}
         <tr><th scope="row">What it asks for</th><td data-label="Both phases" colspan="2">Risk-based processes and procedures, fitted to your role, that are reasonably intended to identify entries that may be unauthorized or authorized under false pretenses. Reviewed at least once a year.</td></tr>
       </tbody>
     </table>
-    <p class="tps-note">A payroll bureau that sends client files to its bank is typically a Third-Party Sender. If you weren’t covered in March, you have been since June.</p>
+    <p class="tps-note">A payroll bureau that sends client files to its bank is often a Third-Party Sender, depending on its agreements with clients and its bank. Either way, if you weren’t covered in March, you have been since June.</p>
   </div>
 </section>
 
-<section class="prose-sec" aria-labelledby="plain">
+<section class="rule-sec" aria-labelledby="plain">
   <div class="wrap">
-    <div class="intro">
+    <div class="sec-head">
       <h2 id="plain">What the rule means for a payroll bureau.</h2>
-      <p>Nacha tells you what outcome to aim for, not which tool to buy. These are the parts that matter day to day.</p>
+      <p>Nacha tells you what outcome to aim for, not which tool to buy. Here’s the line between what you need and what you don’t.</p>
     </div>
-    <div>
-      <div class="term">
-        <h3>What it asks you to have</h3>
+
+    <div class="compare">
+      <div class="col col-yes">
+        <h3><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>What you need to have</h3>
         <ul>
-          <li><strong>Written processes and procedures</strong> that fit your role in the ACH flow.</li>
-          <li><strong>A risk-based approach.</strong> At a minimum, a risk assessment that separates higher-risk activity from lower-risk activity.</li>
+          <li><strong>Risk-based processes and procedures</strong> that fit your role in the ACH flow. Nacha doesn’t prescribe a format, but writing them down is how you show your bank.</li>
+          <li><strong>A risk assessment</strong> that separates higher-risk activity from lower-risk activity, at a minimum.</li>
           <li><strong>A review at least once a year</strong>, updated as fraud patterns change.</li>
         </ul>
       </div>
-      <div class="term">
-        <h3>What “false pretenses” covers</h3>
-        <p>Payments made because someone misrepresented who they are, their authority to act for someone else, or who owns the account being paid. Nacha names business email compromise, vendor impersonation and payroll impersonation as examples. It doesn’t cover disputes over fake or poor-quality goods.</p>
-        <p class="example"><strong>Payroll impersonation, in practice:</strong> an email that looks like it’s from an employee asks you to switch their direct deposit to a new account, just before payday.</p>
-      </div>
-      <div class="term">
-        <h3>What it doesn’t require</h3>
+      <div class="col col-no">
+        <h3><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>What you don’t need</h3>
         <ul>
-          <li class="no">A specific tool or method. Nacha leaves the how to you.</li>
-          <li class="no">Screening every entry individually.</li>
-          <li class="no">Checking entries before they’re processed, although Nacha calls that the best opportunity to catch fraud.</li>
+          <li><strong>A specific tool or method.</strong> Nacha leaves the how to you.</li>
+          <li><strong>Screening of every entry</strong> one by one.</li>
+          <li><strong>Checks before processing</strong>, although Nacha calls that the best opportunity to catch fraud.</li>
         </ul>
-        <p style="margin-top:16px">One thing it doesn’t allow: deciding that no monitoring is needed at all.</p>
+        <p class="col-note">The one thing that isn’t allowed: deciding no monitoring is needed at all.</p>
       </div>
-      <div class="term">
+    </div>
+
+    <div class="pretenses">
+      <div class="pretenses-text">
+        <h3>What “false pretenses” covers</h3>
+        <p>Payments made because someone misrepresented who they are, their authority to act for someone else, or who owns the account being paid.</p>
+        <p>Nacha’s examples: business email compromise, vendor impersonation and <strong>payroll impersonation</strong>. Disputes over fake or poor-quality goods aren’t included.</p>
+      </div>
+      <figure class="email">
+        <div class="email-card" aria-label="Example of a payroll impersonation email">
+          <div class="email-meta">
+            <div><span>From</span>Jordan R. &lt;jordan.r.personal@mail.example&gt;</div>
+            <div><span>Subject</span>Direct deposit change</div>
+          </div>
+          <p>Hi, I switched banks. Can you send this Friday’s pay to my new account instead? Account ending 4471. I’m traveling so email is easiest. Thanks!</p>
+          <ol class="flags">
+            <li><b>1</b>Personal email, not the address on file</li>
+            <li><b>2</b>New account right before payday</li>
+            <li><b>3</b>Wants to skip a call or the usual form</li>
+          </ol>
+        </div>
+        <figcaption>Payroll impersonation, in practice. Example only; the name is fictional.</figcaption>
+      </figure>
+    </div>
+
+    <div class="payroll-desc">
+      <div class="field-visual" aria-hidden="true">
+        <span>P</span><span>A</span><span>Y</span><span>R</span><span>O</span><span>L</span><span>L</span><span class="blank"></span><span class="blank"></span><span class="blank"></span>
+      </div>
+      <div>
         <h3>A related 2026 change: “PAYROLL”</h3>
-        <p>Since March 20, 2026, wage and salary credits to employees (PPD credits) must carry the Company Entry Description “PAYROLL”. It helps receiving banks spot payroll redirection. Check that your payroll software fills it in.</p>
+        <p>Since March 20, 2026, PPD credits to employees’ consumer accounts for employment compensation (wages, salaries, bonuses, commissions, tips, and payroll deductions sent to accounts such as an HSA or IRA) must carry “PAYROLL” in the first 7 characters of the 10-character Company Entry Description. Expense reimbursements aren’t covered. Check that your payroll software fills it in.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="prose-sec" aria-labelledby="bank">
+<section class="bank-sec" aria-labelledby="bank">
   <div class="wrap">
-    <div class="intro">
+    <div class="sec-head">
       <h2 id="bank">What your bank is likely to ask to see.</h2>
       <p>Your bank has to monitor everything it originates, including your files, so expect questions. Your procedures will also likely come up in your annual Nacha Rules audit.</p>
     </div>
-    <div>
-      <ol class="bank-list">
-        <li><div><strong>Your written fraud monitoring procedures</strong><span>with the date they were approved and who approved them.</span></div></li>
-        <li><div><strong>Your risk assessment</strong><span>which clients, entry types and situations you treat as higher risk, and why.</span></div></li>
-        <li><div><strong>Evidence you follow them</strong><span>logs, reports or records from real payroll runs.</span></div></li>
-        <li><div><strong>Your annual review</strong><span>when it happened, who did it, and what changed.</span></div></li>
-        <li><div><strong>How you respond to suspected fraud</strong><span>who decides to hold a file, who calls the client and the bank, and how fast.</span></div></li>
-        <li><div><strong>Anything extra in your bank agreement</strong><span>banks can set requirements beyond the Nacha Rules, and you have to meet those too.</span></div></li>
-      </ol>
-      <p class="bank-foot">If your bank hasn’t asked yet, a short call to find out what it expects is worth making before your next audit. <a href="#checklist">The checklist</a> turns all of this into 20 controls you can work through.</p>
+    <ol class="bank-grid">
+      <li><span class="n">1</span><h3>Written procedures</h3><p>With the date they were approved and who approved them.</p></li>
+      <li><span class="n">2</span><h3>Your risk assessment</h3><p>Which clients, entry types and situations you treat as higher risk, and why.</p></li>
+      <li><span class="n">3</span><h3>Evidence you follow them</h3><p>Logs, reports or records from real payroll runs.</p></li>
+      <li><span class="n">4</span><h3>Your annual review</h3><p>When it happened, who did it, and what changed.</p></li>
+      <li><span class="n">5</span><h3>Your fraud response</h3><p>Who decides to hold a file, who calls the client and the bank, and how fast.</p></li>
+      <li><span class="n">6</span><h3>Your bank’s own terms</h3><p>Banks can set requirements beyond the Nacha Rules, and you have to meet those too.</p></li>
+    </ol>
+    <div class="bank-foot">
+      <p>Hasn’t your bank asked yet? A short call to find out what it expects is worth making before your next audit.</p>
+      <a href="#checklist">The checklist turns this into 22 controls →</a>
     </div>
   </div>
 </section>
@@ -590,12 +663,12 @@ td .none{color:#9AA39C}
     </div>
     <div>
       <div class="results">
-        <div class="results-row"><span><span class="badge b-ok">Sufficient</span></span><p><b>The funds are there.</b>Release that client’s payroll as normal.</p></div>
-        <div class="results-row"><span><span class="badge b-bad">Insufficient</span></span><p><b>The balance won’t cover the debit.</b>Hold that payroll and call the client before employee credits go out.</p></div>
-        <div class="results-row"><span><span class="badge b-warn">Unmatched</span></span><p><b>The client hasn’t connected their bank yet.</b>Follow your standard process for that client.</p></div>
+        <div class="results-row"><span><span class="badge b-ok">Sufficient</span></span><p><b>The balance covered the debit when checked.</b>Release under your normal controls. Balances can change before the debit settles.</p></div>
+        <div class="results-row"><span><span class="badge b-bad">Insufficient</span></span><p><b>The balance won’t cover the debit.</b>Call the client and follow your escalation steps (alternative funding, your client agreement, wage payment deadlines) before employee credits go out.</p></div>
+        <div class="results-row"><span><span class="badge b-warn">Unmatched</span></span><p><b>No balance could be matched to this debit.</b>Usually the client hasn’t connected their bank yet. Follow your standard process for that client.</p></div>
       </div>
-      <p class="controls">In the checklist, it covers <strong>control 11</strong> (confirm the client can cover the debit before credits are released) and supports <strong>17</strong> (tracking insufficient-funds returns) and <strong>20</strong> (keeping a record of every check and result).</p>
-      <p class="limits"><b>What it doesn’t do.</b> No single tool makes a bureau Nacha compliant. ACH Defender supports and helps document your fraud monitoring. It doesn’t replace client vetting, account change controls or your written procedures.</p>
+      <p class="controls">In the checklist, it covers <strong>control 11</strong> (confirm the client can cover the debit before credits are released) and supports <strong>control 20</strong> (keeping a record of every check and result). Catching shortfalls early can also mean fewer insufficient-funds returns.</p>
+      <p class="limits"><b>What it doesn’t do.</b> No single tool makes a bureau Nacha compliant. ACH Defender manages funding risk and helps document your fraud monitoring. It doesn’t guarantee a debit will settle, it can’t tell fraud from a cash shortfall, and it doesn’t detect payroll redirection or replace client vetting, account change controls or your written procedures.</p>
     </div>
   </div>
 </section>
@@ -618,7 +691,7 @@ td .none{color:#9AA39C}
   <div class="wrap">
     <div>
       <h2>Get your procedures <em>on paper.</em></h2>
-      <p>The free checklist walks through the rule, what your bank will ask for, and 20 controls for payroll bureaus.</p>
+      <p>The free checklist walks through the rule, what your bank will ask for, and 22 controls for payroll bureaus.</p>
     </div>
     <div class="ctas">
       <a class="btn btn-light" href="#checklist">Get the checklist</a>
