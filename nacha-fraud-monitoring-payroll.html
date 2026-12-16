@@ -265,7 +265,8 @@ td .none{color:#9AA39C}
 .footer{background:var(--ink-2);color:#A9B8AD;font-size:14px}
 .footer .wrap{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
 .footer b{color:var(--cream);letter-spacing:.04em;margin-right:12px}
-.footer nav{display:flex;gap:28px;flex-wrap:wrap}
+.footer nav{display:flex;gap:0 28px;flex-wrap:wrap}
+.footer nav a{display:inline-block;padding:10px 0}
 .footer a{color:#A9B8AD;text-decoration:none}
 .footer a:hover{color:var(--cream)}
 
@@ -450,7 +451,7 @@ td .none{color:#9AA39C}
 .email{margin:0}
 .email-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 24px 48px -30px rgba(15,36,25,.35);transform:rotate(-.6deg)}
 .email-meta{font-size:14px;color:var(--ink);border-bottom:1px solid #ECE5D5;padding-bottom:12px;margin-bottom:14px}
-.email-meta div{display:grid;grid-template-columns:64px 1fr;padding:2px 0}
+.email-meta div{display:grid;grid-template-columns:64px minmax(0,1fr);padding:2px 0;overflow-wrap:anywhere}
 .email-meta span{color:var(--muted)}
 .email-card > p{font-size:16px;color:var(--text);line-height:1.55}
 .flags{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed #E3D9C3;display:grid;gap:8px}
@@ -476,7 +477,7 @@ td .none{color:#9AA39C}
 .bank-foot a{font-weight:500;white-space:nowrap}
 
 @media (max-width:1100px){
-  .pretenses{grid-template-columns:1fr;gap:36px}
+  .pretenses{grid-template-columns:minmax(0,1fr);gap:36px}
   .bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bank-grid li:not(:nth-child(3n+1)){padding-left:0;border-left:0}
   .bank-grid li:nth-child(2n){padding-left:28px;border-left:1px solid var(--line)}
