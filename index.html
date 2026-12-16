@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACH Defender | Secure Your Payroll Transactions</title>
-<meta name="description" content="ACH Defender protects payroll service providers from insufficient funds and fraud with real-time balance checks, smart monitoring and instant alerts.">
+<meta name="description" content="ACH Defender checks the live bank balance behind every client debit in your NACHA file, so payroll service bureaus catch insufficient funds before they transmit.">
 <meta property="og:title" content="ACH Defender | Secure Your Payroll Transactions">
 <meta property="og:description" content="Stop bounced payroll debits before they cost you. ACH balance checks for payroll service bureaus.">
 <meta property="og:type" content="website">
@@ -87,7 +87,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root{
-  --cream:#F6F1E4; --paper:#FBF8F0; --sand:#E6DFCD; --line:#DDD5C3; --line-2:#BDB29A;
+  --cream:#F6F1E4; --paper:#FBF8F0; --sand:#ECE5D3; --line:#DDD5C3; --line-2:#BDB29A;
   --forest:#0E5A2A; --forest-dark:#0A4420; --ink:#0F2419; --ink-2:#0A1A12;
   --text:#1C241F; --muted:#4A564E; --mint:#6FBF8E; --mist:#C8D3CA;
   --red:#B42318; --amber:#7A4705;
@@ -97,71 +97,75 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--cream);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--forest)}a:hover{color:var(--forest-dark)}
 :focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
-h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(38px,5vw,60px);line-height:1.04}
-.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin:0 0 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3.serif{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;letter-spacing:-.012em}
+h2{font-size:clamp(36px,4.2vw,54px);line-height:1.05}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans);transition:background-color .18s,color .18s,border-color .18s}
+.btn svg{transition:transform .18s}
+.btn:hover svg{transform:translateX(3px)}
 .btn-primary{background:var(--forest);color:var(--paper)}
 .btn-primary:hover{background:var(--forest-dark);color:var(--paper)}
-.btn-ghost{border-color:var(--ink);color:var(--ink);font-weight:500}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-quiet{color:var(--ink);font-weight:500;padding:0 6px;border-radius:6px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:6px}
+.btn-quiet:hover{color:var(--forest);text-decoration-color:var(--forest)}
 
 /* Nav */
-.nav{position:sticky;top:0;z-index:10;background:rgba(246,241,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.04em;font-size:19px}
-.brand img{width:40px;height:44px}
-.nav-links{display:flex;align-items:center;gap:36px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,241,228,.96);border-bottom:1px solid var(--line)}
+.nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.04em;font-size:18px}
+.brand img{width:36px;height:40px}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:16px}
 .nav-links a{color:var(--text);text-decoration:none}
 .nav-links a:hover{color:var(--forest)}
-.nav-links .btn{min-height:46px;padding:0 22px;font-size:16px;color:var(--paper)}
-.menu-toggle{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;width:46px;height:46px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.nav-links .btn{min-height:44px;padding:0 20px;font-size:15px;color:var(--paper)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 
 /* Hero */
-.hero{padding:80px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid #C9BFA8;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.pill span{width:8px;height:8px;border-radius:50%;background:#2F8A55}
-.hero h1{font-size:clamp(50px,7vw,88px);line-height:.98;margin:28px 0 24px}
+.hero{padding:88px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:72px;align-items:center}
+.hero .sub{font-size:17px;font-weight:500;color:var(--forest);margin-bottom:20px}
+.hero h1{font-size:clamp(48px,6.2vw,84px);line-height:.98;margin:0 0 28px}
 .hero h1 em{color:var(--forest)}
-.hero p.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:540px;margin:0 0 32px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
-.checks{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px;font-size:15px;color:var(--muted)}
-.checks div{display:flex;align-items:center;gap:8px}
-.hero-art img{width:100%;height:auto;border-radius:28px}
+.hero .lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:540px;margin-bottom:36px}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hero-ctas .btn-quiet{min-height:auto;padding:4px 2px}
+.hero-art img{width:100%;height:auto;border-radius:24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:88px;border-top:1px solid var(--ink)}
+.facts div{padding:22px 28px 26px 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;color:var(--ink);margin-bottom:6px}
 
-/* Why */
-.why{background:var(--ink);color:var(--cream);border-radius:32px;margin:0 20px;padding:80px 0 88px}
-.why-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:56px}
-.why h2{color:var(--cream);max-width:560px}
-.why-head p{margin:0;max-width:520px;font-size:18px;color:var(--mist)}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.pillar{padding:32px;border-radius:20px;border:1px solid #2A5A40}
-.pillar .tag{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--mint)}
-.pillar h3{font-size:24px;font-weight:600;margin:14px 0 10px}
-.pillar p{margin:0;color:var(--mist)}
+/* Problem */
+.problem{background:var(--ink);color:var(--cream);margin-top:96px;padding:104px 0 112px}
+.problem .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+.problem h2{color:var(--cream)}
+.problem .note{margin-top:24px;color:var(--mist);font-size:17px;max-width:400px}
+.timeline{list-style:none;margin:0;padding:0;counter-reset:t}
+.timeline li{counter-increment:t;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-top:1px solid #2A4A38;font-size:19px;line-height:1.45;color:var(--cream)}
+.timeline li::before{content:"0" counter(t);font-family:var(--mono);font-size:14px;color:var(--mist);padding-top:4px}
+.timeline li.bad{color:#F2C9C2}
+.timeline li.fix{border-top:2px solid var(--mint);color:var(--mint);font-weight:500}
+.timeline li.fix::before{content:"→";font-family:var(--sans);font-size:20px;color:var(--mint);padding-top:0}
 
-/* Features */
-.features{padding:128px 0 64px}
-.section-head{max-width:760px;margin-bottom:56px}
-.card{padding:32px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
-.card .icon{width:52px;height:52px;border-radius:14px;background:#E3EDE3;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.card h3{font-size:21px;font-weight:600;color:var(--ink);margin:0 0 10px;line-height:1.3}
-.card p{margin:0;color:var(--muted)}
-.features .grid-3{gap:20px}
+/* Today */
+.today{padding:128px 0 96px}
+.today .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px;align-items:start}
+.today .intro{position:sticky;top:120px}
+.today .intro p{margin-top:20px;color:var(--muted);font-size:18px;max-width:340px}
+.list{margin:0;border-top:1px solid var(--ink)}
+.list div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.list dt{font-weight:600;color:var(--ink);font-size:18px;line-height:1.4}
+.list dd{margin:0;color:var(--muted)}
 
-/* Dashboard preview */
-.dash{margin-top:44px;padding:40px;border-radius:28px;background:var(--sand)}
-.dash-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
-.dash-top strong{font-size:20px;color:var(--ink)}
-.dash-top span{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.app{border-radius:18px;background:var(--paper);border:1px solid #D3CAB5;padding:28px}
+/* Product figure */
+.product{background:var(--sand);padding:72px 0 64px}
+.product figure{margin:0}
+.product figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.app{border-radius:16px;background:var(--paper);border:1px solid #D3CAB5;padding:28px;box-shadow:0 1px 0 rgba(15,36,25,.04),0 24px 48px -28px rgba(15,36,25,.25)}
 .app h3{margin:0 0 6px;font-size:20px;color:var(--ink)}
 .app .sub{margin:0;font-size:15px;color:var(--muted)}
 .filemeta{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
@@ -174,9 +178,11 @@ h2{font-size:clamp(38px,5vw,60px);line-height:1.04}
 .tile{padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #E4DCC9}
 .tile small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
 .tile b{display:block;font-size:26px;font-weight:600;color:var(--ink);margin-top:6px}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#fff;border:1px solid #E4DCC9;flex-wrap:wrap}
-.tabs button{min-height:40px;padding:0 22px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
-.tabs button[aria-pressed="true"]{background:var(--forest);color:var(--paper);font-weight:600}
+.tabs{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#fff;border:1px solid #E4DCC9;flex-wrap:wrap}
+.tabs .pill-bg{position:absolute;top:4px;left:4px;height:40px;border-radius:9px;background:var(--forest);transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1);z-index:0}
+.tabs button{position:relative;z-index:1;min-height:40px;padding:0 22px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:color .18s}
+.tabs button[aria-pressed="true"]{color:var(--paper);font-weight:600}
+.no-js .tabs button[aria-pressed="true"]{background:var(--forest)}
 .filterbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;margin:16px 0;border-radius:12px;background:#fff;border:1px solid #E4DCC9}
 .filterbar label{font-size:14px;color:var(--muted)}
 .filterbar input{height:44px;width:200px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font:400 14px var(--sans)}
@@ -195,43 +201,74 @@ td .none{color:#9AA39C}
 .tfoot strong{color:var(--ink)}
 
 /* How */
-.how{padding:96px 0}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.step{padding:32px 40px 0}
+.how{padding:120px 0 0}
+.how-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:48px}
+.how-head p{color:var(--muted);font-size:18px;max-width:460px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.step{padding:28px 36px 0}
 .step:first-child{padding-left:0}
 .step:last-child{padding-right:0}
 .step+.step{border-left:1px solid var(--line)}
-.step .n{font-family:var(--serif);font-size:72px;line-height:1;color:var(--forest)}
-.step h3{font-size:22px;font-weight:600;color:var(--ink);margin:14px 0 10px}
-.step p{margin:0;color:var(--muted)}
+.step .n{font-family:var(--serif);font-size:64px;line-height:1;color:var(--forest)}
+.step h3{font-size:20px;font-weight:600;color:var(--ink);margin:12px 0 8px}
+.step p{color:var(--muted)}
 
-/* Serve */
-.serve{padding:64px 0 128px}
-.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.who{padding:32px 28px;border-radius:20px;background:var(--paper);border:1px solid var(--line);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.who h3{font-size:22px;font-weight:600;color:var(--ink);margin:0 0 10px;line-height:1.3}
-.who p{margin:0;font-size:15px;color:var(--muted)}
-.who.feature{background:var(--forest);border-color:var(--forest);color:var(--cream)}
-.who.feature h3{color:var(--cream)}
-.who.feature p{color:#CFE6D6}
+/* Demo */
+.demo{padding:112px 0 0}
+.demo-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end;margin-bottom:36px}
+.demo-head h2 em{color:var(--forest)}
+.demo-head p{color:var(--muted);font-size:18px}
+.demo-frame{background:var(--ink);border-radius:22px;padding:10px;box-shadow:0 30px 60px -30px rgba(15,36,25,.45)}
+.demo-frame video{display:block;width:100%;height:auto;border-radius:14px;background:var(--ink)}
+.demo-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-top:16px}
+.demo-note{font-size:14px;color:var(--muted)}
+.demo-summary{flex-basis:100%;max-width:760px}
+.demo-summary summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:15px;font-weight:500;color:var(--forest)}
+.demo-summary summary::-webkit-details-marker{display:none}
+.demo-summary summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.demo-summary[open] summary::after{transform:rotate(45deg)}
+.demo-summary ol{margin:16px 0 0;padding:0 0 0 22px;font-size:16px;color:var(--muted)}
+.demo-summary li{margin:0 0 8px}
+
+/* Coming next */
+.next{padding:128px 0 0}
+.next-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;padding:56px;border:1px dashed var(--line-2);border-radius:24px;background:var(--paper)}
+.next-panel .intro p{margin-top:18px;color:var(--muted)}
+.next-panel .intro a{display:inline-block;margin-top:24px;font-weight:500}
+.next-list{list-style:none;margin:0;padding:0}
+.next-list li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.next-list li:first-child{padding-top:4px}
+.next-list li:last-child{border-bottom:0;padding-bottom:0}
+.next-list h3{font-size:19px;font-weight:600;color:var(--ink);margin:0}
+.next-list p{grid-column:1 / -1;color:var(--muted)}
+.status-tag{align-self:center;font-size:13px;font-weight:500;color:var(--amber);background:#FBF0DA;border-radius:999px;padding:3px 12px;white-space:nowrap}
+
+/* Who it's for */
+.serve{padding:128px 0 128px}
+.serve .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px;align-items:start}
+.serve .intro p{margin-top:20px;color:var(--muted);font-size:18px;max-width:340px}
+.who-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.who-list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.who-list h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;color:var(--ink);margin:0}
+.who-list p{color:var(--muted);padding-top:4px}
 
 /* Contact */
 .contact{position:relative;overflow:hidden;background:var(--ink);color:var(--cream);padding:112px 0}
-.contact::before{content:"";position:absolute;left:-260px;top:-180px;width:1100px;height:1100px;background:url("/assets/contact-bg.svg") no-repeat center/contain;pointer-events:none}
-.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:80px;align-items:center}
-.contact h2{color:var(--cream);font-size:clamp(44px,6vw,76px);line-height:1;max-width:560px}
+.contact::before{content:"";position:absolute;left:-260px;top:-180px;width:1100px;height:1100px;background:url("/assets/contact-bg.svg") no-repeat center/contain;pointer-events:none;opacity:.8}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:80px;align-items:center}
+.contact h2{color:var(--cream);font-size:clamp(44px,5.6vw,72px);line-height:1;max-width:540px}
 .contact h2 em{color:var(--mint)}
-.contact .intro{margin:24px 0 20px;max-width:480px;font-size:18px;color:var(--mist)}
+.contact .intro{margin:24px 0 20px;max-width:460px;font-size:18px;color:var(--mist)}
 .contact .mail{color:var(--mint);font-size:17px}
 .contact .mail:hover{color:#9FD8B4}
-.form-card{padding:40px;border-radius:24px;background:var(--cream);color:var(--text)}
-.form-card h3{margin:0 0 20px;font-size:24px;font-weight:600;color:var(--ink)}
-.field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.form-card{padding:40px;border-radius:20px;background:var(--cream);color:var(--text)}
+.form-card h3{margin:0 0 20px;font-size:22px;font-weight:600;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
 .field label{font-size:14px;font-weight:500}
-.field input,.field textarea{width:100%;height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--paper);font:400 16px var(--sans);color:var(--text)}
-.field textarea{height:120px;padding:14px 16px;resize:vertical}
+.field input,.field textarea{width:100%;height:50px;padding:0 16px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper);font:400 16px var(--sans);color:var(--text)}
+.field textarea{height:116px;padding:14px 16px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:2px solid var(--forest);outline-offset:1px}
-.form-card .btn{width:100%;min-height:54px}
+.form-card .btn{width:100%;min-height:52px}
 .form-card .btn:disabled{opacity:.6;cursor:wait}
 .status{margin:16px 0 0;font-size:15px;line-height:1.5;min-height:1px}
 .status.ok{color:var(--forest)}
@@ -240,84 +277,75 @@ td .none{color:#9AA39C}
 
 /* Footer */
 .footer{background:var(--ink-2);color:#A9B8AD;font-size:14px}
-.footer .wrap{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+.footer .wrap{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
 .footer b{color:var(--cream);letter-spacing:.04em;margin-right:12px}
-.footer nav{display:flex;gap:28px}
+.footer nav{display:flex;gap:28px;flex-wrap:wrap}
 .footer a{color:#A9B8AD;text-decoration:none}
 .footer a:hover{color:var(--cream)}
 
 /* Responsive */
 @media (max-width:1100px){
-  .hero .wrap{grid-template-columns:1fr;gap:48px}
-  .hero-art{max-width:640px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-art{max-width:600px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .problem .wrap,.today .wrap,.serve .wrap,.next-panel{grid-template-columns:1fr;gap:40px}
+  .today .intro{position:static}
   .contact .wrap{grid-template-columns:1fr;gap:48px}
 }
 @media (max-width:860px){
+  body{font-size:16px}
   .wrap{padding:0 20px}
   .menu-toggle{display:inline-flex}
-  .nav-links{display:none;position:absolute;top:80px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:var(--cream);border-bottom:1px solid var(--line)}
-  .nav-links.open{display:flex}
+  .nav-links{position:absolute;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:var(--cream);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(15,36,25,.35);transform-origin:top right;transform:scale(.96);opacity:0;visibility:hidden;transition:transform .18s ease-out,opacity .18s ease-out,visibility 0s .18s}
+  .nav-links.open{transform:none;opacity:1;visibility:visible;transition:transform .18s ease-out,opacity .18s ease-out}
   .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
   .nav-links .btn{margin-top:16px;border-bottom:0}
-  .hero{padding:48px 0 64px}
-  .why{margin:0 10px;padding:56px 0}
-  .why-head{flex-direction:column;align-items:flex-start;gap:20px}
-  .grid-3{grid-template-columns:1fr}
-  .features{padding:88px 0 48px}
-  .dash{padding:20px;border-radius:20px}
+  .hero{padding:48px 0 0}
+  .facts{grid-template-columns:1fr;margin-top:56px}
+  .facts div,.facts div+div{padding:18px 0;border-left:0}
+  .facts div+div{border-top:1px solid var(--line)}
+  .problem{margin-top:64px;padding:64px 0}
+  .timeline li{grid-template-columns:44px 1fr;font-size:17px}
+  .today{padding:80px 0 64px}
+  .list div,.who-list li{grid-template-columns:1fr;gap:6px}
+  .product{padding:40px 0}
   .app{padding:18px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .filterbar input{width:100%}
   .filterbar .spacer{display:none}
+  .how{padding:80px 0 0}
+  .how-head,.demo-head{grid-template-columns:1fr;gap:16px}
   .steps{grid-template-columns:1fr}
-  .step,.step:first-child,.step:last-child{padding:28px 0}
+  .step,.step:first-child,.step:last-child{padding:24px 0}
   .step+.step{border-left:0;border-top:1px solid var(--line)}
-  .how{padding:64px 0}
-  .serve{padding:32px 0 88px}
+  .demo{padding:72px 0 0}
+  .demo-frame{padding:6px;border-radius:14px}
+  .demo-frame video{border-radius:9px}
+  .next{padding:80px 0 0}
+  .next-panel{padding:28px 22px}
+  .serve{padding:80px 0}
   .contact{padding:72px 0}
   .form-card{padding:28px 22px}
 }
-@media (max-width:560px){
-  .grid-4{grid-template-columns:1fr}
-  .who{min-height:0}
-  .hero-ctas .btn{width:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
-/* Demo video */
-.demo{margin-top:96px;text-align:center}
-.demo-head{max-width:720px;margin:0 auto 40px}
-.demo-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.05;color:var(--ink);margin:0 0 16px;letter-spacing:-.01em}
-.demo-head h3 em{color:var(--forest)}
-.demo-head p:not(.kicker){margin:0;font-size:18px;color:var(--muted)}
-.demo-frame{max-width:1120px;margin:0 auto;background:var(--ink);border-radius:28px;padding:12px;box-shadow:0 30px 70px rgba(15,36,25,.18)}
-.demo-frame video{display:block;width:100%;height:auto;border-radius:18px;background:var(--ink)}
-.demo-note{margin:16px 0 0;font-size:13px;color:var(--muted)}
-.demo-summary{max-width:760px;margin:12px auto 0}
-.demo-summary summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14px;font-weight:500;color:var(--forest)}
-.demo-summary summary::-webkit-details-marker{display:none}
-.demo-summary summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
-.demo-summary[open] summary::after{transform:rotate(45deg)}
-.demo-summary summary:hover{color:var(--forest-dark)}
-.demo-summary ol{margin:16px 0 0;padding:20px 24px 20px 44px;text-align:left;font-size:15px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:16px}
-.demo-summary li{margin:0 0 8px}
-.demo-summary li:last-child{margin-bottom:0}
-@media (max-width:640px){.demo{margin-top:64px}.demo-frame{padding:6px;border-radius:16px}.demo-frame video{border-radius:11px}}
 </style>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/achdefender-logo-mark.png" alt="" width="40" height="44">ACH DEFENDER</a>
+    <a class="brand" href="#top"><img src="/assets/achdefender-logo-mark.png" alt="" width="36" height="40">ACH DEFENDER</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav-links" id="nav-links" aria-label="Main">
-      <a href="#features">Features</a>
+      <a href="#features">What it does</a>
       <a href="#how">How it works</a>
-      <a href="#serve">Who we serve</a>
-      <a href="#contact">Contact</a>
+      <a href="#next">Coming next</a>
+      <a href="#serve">Who it's for</a>
       <a class="btn btn-primary" href="#contact">Request a demo</a>
     </nav>
   </div>
@@ -325,61 +353,67 @@ td .none{color:#9AA39C}
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div>
-      <div class="pill"><span></span>ACH balance checks for payroll service bureaus</div>
+      <p class="sub">ACH balance checks for payroll service bureaus</p>
       <h1>Stop bounced payroll debits <em>before</em> they cost you.</h1>
       <p class="lead">Upload the NACHA file you already create. ACH Defender checks the live bank balance behind every client debit and flags insufficient funds before you send the file to the bank, so you’re not the one covering a bounced payroll.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#contact">Request a demo
+        <a class="btn btn-primary" href="#contact">Request a 15-minute walkthrough
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
-      </div>
-      <div class="checks">
-        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Works with all payroll platforms</div>
-        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Any bulk ACH collection</div>
+        <a class="btn btn-quiet" href="#demo">Watch the 83-second demo</a>
       </div>
     </div>
     <div class="hero-art">
-      <img src="/assets/hero-illustration.svg" width="640" height="560" alt="Illustration: payroll debits pass through the ACH Defender shield; a risky debit is blocked before it reaches the bank.">
+      <img src="/assets/hero-illustration.svg" width="640" height="560" alt="Illustration: payroll debits pass through the ACH Defender shield; a debit without enough funds is stopped before it reaches the bank.">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>Any payroll software</b>If it creates a NACHA file, ACH Defender can check it.</div>
+      <div><b>Nothing to install</b>It runs in your browser. Clients connect their bank in about two minutes.</div>
+      <div><b>35+ years in payroll</b>The founder has spent more than 35 years in the payroll industry.</div>
     </div>
   </div>
 </section>
 
-<section class="why" aria-labelledby="why-title">
+<section class="problem" aria-labelledby="problem-title">
   <div class="wrap">
-    <div class="why-head">
-      <h2 id="why-title">Why payroll providers choose ACH Defender</h2>
-      <p>When a client's account comes up short, the debit comes back as a returned ACH (R01, insufficient funds), often after their employees have already been paid. ACH Defender sits in front of every debit so you find out first and decide before the money moves.</p>
+    <div>
+      <h2 id="problem-title">A bounced payroll debit usually shows up after the employees are paid.</h2>
+      <p class="note">By then the money is gone, and the bureau that sent the file is the one covering it.</p>
     </div>
-    <div class="grid-3">
-      <div class="pillar"><div class="tag">01 — VERIFY</div><h3>Real-time verification</h3><p>Confirm the funds are there before you transmit, not days later when an R01 return shows up.</p></div>
-      <div class="pillar"><div class="tag">02 — MONITOR</div><h3>Smart monitoring</h3><p>Behavioral analytics learn each client's normal pattern and spot what doesn't fit.</p></div>
-      <div class="pillar"><div class="tag">03 — ALERT</div><h3>Instant alerting</h3><p>Get notified the moment something looks off, with the context to act on it.</p></div>
-    </div>
+    <ol class="timeline">
+      <li>You send the client’s payroll in your NACHA file.</li>
+      <li>Employees are paid by direct deposit.</li>
+      <li class="bad">The client’s debit comes back as a returned ACH: R01, insufficient funds.</li>
+      <li class="fix">ACH Defender checks every client’s balance before step one, while you can still hold the payroll.</li>
+    </ol>
   </div>
 </section>
 
-<section class="features" id="features">
+<section class="today" id="features">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Features</p>
-      <h2>Every debit checked before it goes out.</h2>
+    <div class="intro">
+      <h2>What ACH Defender does today.</h2>
+      <p>One job, done before you transmit: make sure every client can fund the payroll you’re about to send.</p>
     </div>
-    <div class="grid-3">
-      <div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg></div><h3>Real-time balance checks</h3><p>Check each client's live bank balance before the file goes to the bank, so insufficient funds are caught up front.</p></div>
-      <div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Behavioral fraud detection</h3><p>Detection algorithms compare each run to a client's history and flag unusual activity.</p></div>
-      <div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Instant alerts</h3><p>Suspicious activity triggers an alert right away, so your team can step in before funds move.</p></div>
-      <div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></div><h3>Clear results dashboard</h3><p>See every debit sorted into sufficient, insufficient or unmatched, and export to CSV or Excel. Saved results help document your Nacha fraud monitoring.</p></div>
-      <div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H6a4 4 0 0 0 0 8h3"/><path d="M15 7h3a4 4 0 0 1 0 8h-3"/><path d="M8 11h8"/></svg></div><h3>Works with all payroll platforms</h3><p>If your payroll software creates a NACHA file, ACH Defender works with it. Nothing to install.</p></div>
-      <div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Any bulk ACH collection</h3><p>Rent, receivables or any other bulk debit through ACH gets the same protection.</p></div>
-    </div>
+    <dl class="list">
+      <div><dt>A live balance check on every client debit</dt><dd>Each client’s bank balance is checked before the file goes to the bank, so insufficient funds are caught up front.</dd></div>
+      <div><dt>A clear result for every line</dt><dd>Sufficient, insufficient or unmatched. Several debits for one client are combined and checked against one balance.</dd></div>
+      <div><dt>Works with the payroll software you have</dt><dd>If it creates a NACHA file, ACH Defender reads it. Nothing changes in how you run payroll.</dd></div>
+      <div><dt>A bank connection clients can trust</dt><dd>Clients connect through a secure, bank-approved connection. It’s read-only, and no one sees their banking login.</dd></div>
+      <div><dt>Results you can keep</dt><dd>Export to CSV or Excel. Saved results help document your Nacha fraud monitoring.</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <div class="dash" aria-label="Product preview with sample data" data-nosnippet>
-      <div class="dash-top"><strong>Inside ACH Defender: balance check results</strong><span>SAMPLE DATA · FICTIONAL NAMES</span></div>
+<section class="product" aria-label="Product preview with sample data" data-nosnippet>
+  <div class="wrap">
+    <figure>
       <div class="app">
         <h3>Balance check results</h3>
-        <p class="sub">Aggregated debit totals compared with live Plaid available balances.</p>
+        <p class="sub">Each client’s debits are totaled and compared with their live available balance.</p>
         <div class="filemeta"><code>sample-payroll-demo.ach</code><span class="badge b-ok">Completed</span></div>
         <div class="tiles">
           <div class="tile"><small>SUFFICIENT</small><b style="color:#0E5A2A">1</b></div>
@@ -419,33 +453,38 @@ td .none{color:#9AA39C}
           <div class="tfoot"><div id="count">Showing <strong>1</strong> to <strong>6</strong> of <strong>6</strong> records</div></div>
         </div>
       </div>
-    </div>
+      <figcaption><span>The balance check results screen, as your team sees it.</span><span>Sample data. Names and accounts are fictional.</span></figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="how" id="how">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">How it works</p>
-      <h2>A checkpoint between your clients and the ACH network.</h2>
+    <div class="how-head">
+      <h2>Three steps. Your workflow stays the same.</h2>
+      <p>ACH Defender sits between your payroll software and your bank. You add one upload before you transmit.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Payroll is queued</h3><p>Your payroll platform prepares the debit as usual. Nothing about your workflow changes.</p></div>
-      <div class="step"><div class="n">2</div><h3>ACH Defender checks it</h3><p>The client's balance is verified in real time and the run is compared against their normal behavior.</p></div>
-      <div class="step"><div class="n">3</div><h3>Clear, or flag and alert</h3><p>Healthy debits go through. Risky ones are flagged and your team is alerted before the ACH is initiated.</p></div>
+      <div class="step"><div class="n">1</div><h3>Export the file</h3><p>Your payroll software creates the NACHA file as usual.</p></div>
+      <div class="step"><div class="n">2</div><h3>Upload it to ACH Defender</h3><p>Each client’s debits are totaled and checked against their live bank balance.</p></div>
+      <div class="step"><div class="n">3</div><h3>Send it, or hold it</h3><p>Sufficient debits are clear to send. Insufficient ones are flagged so you can hold that payroll or call the client first.</p></div>
     </div>
-    <div class="demo" id="demo">
-      <div class="demo-head">
-        <p class="kicker">See it in action</p>
-        <h3>From NACHA file to <em>approved</em> in minutes.</h3>
-        <p>Watch a payroll bureau upload a file, see which clients can fund it, and catch shortfalls before a single ACH goes out.</p>
-      </div>
-      <div class="demo-frame">
-        <video controls playsinline preload="metadata" poster="media/achdefender-demo-poster.jpg" aria-label="ACH Defender product demo video">
-          <source src="media/achdefender-demo.mp4" type="video/mp4">
-          Your browser can't play this video. <a href="media/achdefender-demo.mp4">Download the demo</a>.
-        </video>
-      </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <h2>From NACHA file to <em>approved</em> in minutes.</h2>
+      <p>Watch a payroll bureau upload a file, see which clients can fund it, and catch shortfalls before a single ACH goes out.</p>
+    </div>
+    <div class="demo-frame">
+      <video controls playsinline preload="metadata" poster="media/achdefender-demo-poster.jpg" aria-label="ACH Defender product demo video">
+        <source src="media/achdefender-demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="media/achdefender-demo.mp4">Download the demo</a>.
+      </video>
+    </div>
+    <div class="demo-foot">
       <p class="demo-note">Demo uses sample data. Client names and accounts are fictional.</p>
       <details class="demo-summary">
         <summary>Read the video summary</summary>
@@ -462,18 +501,34 @@ td .none{color:#9AA39C}
   </div>
 </section>
 
+<section class="next" id="next">
+  <div class="wrap">
+    <div class="next-panel">
+      <div class="intro">
+        <h2>What we’re building next.</h2>
+        <p>These features aren’t in the product yet. We’re sharing them so you know where ACH Defender is headed.</p>
+        <a href="#contact">Ask about early access</a>
+      </div>
+      <ul class="next-list">
+        <li><h3>Smart monitoring</h3><span class="status-tag">In development</span><p>Learns each client’s normal payroll pattern and spots a run that doesn’t fit.</p></li>
+        <li><h3>Behavioral fraud detection</h3><span class="status-tag">In development</span><p>Compares each payroll run to the client’s history and flags unusual activity.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="serve" id="serve">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Who we serve</p>
-      <h2>Built for anyone who moves money by ACH in bulk.</h2>
+    <div class="intro">
+      <h2>Who it’s for.</h2>
+      <p>If you send ACH debits for other businesses, ACH Defender checks them before they go out.</p>
     </div>
-    <div class="grid-4">
-      <div class="who feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#CFE6D6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><div><h3>Independent payroll providers</h3><p>Stop covering a client's bounced payroll out of your own account.</p></div></div>
-      <div class="who"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 14.5c3 0 6 1.5 6 4.5"/></svg><div><h3>Professional employer organizations</h3><p>Screen every client company's payroll run at scale.</p></div></div>
-      <div class="who"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/></svg><div><h3>Accounting firms offering payroll</h3><p>Add a safety layer without changing how you run payroll.</p></div></div>
-      <div class="who"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5A2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><div><h3>Rent &amp; bulk receivables</h3><p>Rent collection and any other bulk ACH debits.</p></div></div>
-    </div>
+    <ul class="who-list">
+      <li><h3>Independent payroll providers</h3><p>Stop covering a client’s bounced payroll out of your own account.</p></li>
+      <li><h3>Professional employer organizations</h3><p>Check every client company’s payroll run before it goes to the bank.</p></li>
+      <li><h3>Accounting firms that run payroll</h3><p>Add a balance check without changing how you run payroll.</p></li>
+      <li><h3>Rent and bulk receivables</h3><p>Rent collection and any other bulk ACH debits.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -481,7 +536,7 @@ td .none{color:#9AA39C}
   <div class="wrap">
     <div>
       <h2>See how ACH Defender can work for <em>you</em>.</h2>
-      <p class="intro">Tell us a little about your business and we'll set up a walkthrough.</p>
+      <p class="intro">Tell us a little about your business and we’ll set up a 15-minute walkthrough.</p>
       <a class="mail" href="mailto:info@achdefender.com">info@achdefender.com</a>
     </div>
     <div class="form-card">
@@ -504,7 +559,7 @@ td .none{color:#9AA39C}
 <footer class="footer">
   <div class="wrap">
     <div><b>ACH DEFENDER</b>© <span id="year">2026</span> ACH Defender. All rights reserved.</div>
-    <nav aria-label="Footer"><a href="#features">Features</a><a href="#serve">Who we serve</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#features">What it does</a><a href="#next">Coming next</a><a href="#serve">Who it's for</a><a href="#contact">Contact</a></nav>
   </div>
 </footer>
 
@@ -512,25 +567,24 @@ td .none{color:#9AA39C}
 // Year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Mobile menu
+// Mobile menu (grows from the menu button)
 (function(){
   var t = document.querySelector('.menu-toggle'), m = document.getElementById('nav-links');
-  t.addEventListener('click', function(){
-    var open = m.classList.toggle('open');
-    t.setAttribute('aria-expanded', open);
-    t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  m.addEventListener('click', function(e){
-    if (e.target.tagName === 'A') { m.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-label', 'Open menu'); }
-  });
+  function set(open){ m.classList.toggle('open', open); t.setAttribute('aria-expanded', open); t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  t.addEventListener('click', function(){ set(!m.classList.contains('open')); });
+  m.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
 })();
 
-// Dashboard preview: tabs + keyword filter
+// Dashboard preview: tabs (sliding pill) + keyword filter
 (function(){
   var rows = Array.prototype.slice.call(document.querySelectorAll('#rows tr'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var bar = document.querySelector('.tabs');
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll('button'));
+  var pill = document.createElement('span'); pill.className = 'pill-bg'; pill.setAttribute('aria-hidden', 'true'); bar.insertBefore(pill, bar.firstChild);
   var kw = document.getElementById('kw'), count = document.getElementById('count');
   var current = 'all';
+  function movePill(){ var a = bar.querySelector('button[aria-pressed="true"]'); pill.style.left = a.offsetLeft + 'px'; pill.style.top = a.offsetTop + 'px'; pill.style.width = a.offsetWidth + 'px'; }
   function apply(){
     var q = kw.value.trim().toLowerCase(), n = 0;
     rows.forEach(function(r){
@@ -539,14 +593,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
     });
     count.innerHTML = n ? 'Showing <strong>1</strong> to <strong>' + n + '</strong> of <strong>' + n + '</strong> records' : 'No records match this filter.';
   }
-  tabs.forEach(function(b){ b.addEventListener('click', function(){
-    current = b.dataset.filter; tabs.forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); apply();
-  });});
+  function select(f){ current = f; tabs.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.filter === f); }); movePill(); apply(); }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ select(b.dataset.filter); }); });
   document.getElementById('kw-go').addEventListener('click', apply);
   kw.addEventListener('keydown', function(e){ if (e.key === 'Enter') apply(); });
-  document.getElementById('kw-reset').addEventListener('click', function(){
-    kw.value = ''; current = 'all'; tabs.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.filter === 'all'); }); apply();
-  });
+  document.getElementById('kw-reset').addEventListener('click', function(){ kw.value = ''; select('all'); });
+  window.addEventListener('resize', movePill);
+  movePill();
 })();
 
 // Demo request form -> Formspree
