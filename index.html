@@ -615,6 +615,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
       .then(function(res){
         if (!res.ok) throw new Error('Request failed');
         form.reset();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'form_submit', form_id: 'demo-form' });
         status.className = 'status ok';
         status.textContent = "Thanks — your message was sent. We'll be in touch shortly.";
       })
