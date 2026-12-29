@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q5J289Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventing Bounced Payroll: 5 Options for Bureaus | ACH Defender</title>
+<meta name="description" content="Prefunding, reverse wires, early debits, exposure limits and balance checks compared: what each asks of your clients and what it leaves open.">
+<link rel="canonical" href="https://www.achdefender.com/prevent-bounced-payroll">
+<meta property="og:title" content="Preventing bounced payroll: five options for payroll bureaus, compared">
+<meta property="og:description" content="What prefunding, reverse wires, early debits, exposure limits and balance checks each ask of your clients, and what each leaves open.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.achdefender.com/prevent-bounced-payroll">
+<meta property="og:site_name" content="ACH Defender">
+<meta property="og:image" content="https://www.achdefender.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2419">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.achdefender.com/prevent-bounced-payroll#article",
+   "headline": "Preventing bounced payroll: five options for payroll bureaus, compared",
+   "description": "Prefunding, reverse wires, early debits, exposure limits and balance checks: what each asks of the client and what it leaves open.",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "mainEntityOfPage": "https://www.achdefender.com/prevent-bounced-payroll",
+   "image": "https://www.achdefender.com/assets/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "name": "The ACH Defender Team",
+    "url": "https://www.achdefender.com/"
+   },
+   "publisher": {
+    "@id": "https://www.achdefender.com/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.achdefender.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Preventing bounced payroll",
+     "item": "https://www.achdefender.com/prevent-bounced-payroll"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why not just require every client to prefund?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It’s the most certain option, but it asks clients to stay a full payroll ahead for good. That’s a real cash squeeze for newer and thinner-margin businesses, and requiring it costs you sales. A balance check gives you the warning without touching their cash."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long do we have to wait if we debit early?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For insufficient or uncollected funds, the client’s bank must generally get the return to your bank by the opening of business on the second banking day after the debit’s settlement date. In practice, bureaus that debit early often pull it about four business days before the check date to leave room for that. If you send employee credits before then, an early debit doesn’t protect you, because sent credits can’t be recalled."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are exposure limits required for payroll bureaus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If your bureau is a Third-Party Sender, yes. The Nacha Rules require Third-Party Senders to set, enforce and periodically review exposure limits for their Originator clients. Your bank also sets limits on you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a reverse wire the same as prefunding?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not quite. With prefunding, the client sends you the money. With a reverse wire (also called a wire drawdown), the client authorizes you to pull the funds by wire, so you control the timing. Both get the money to you before employees are paid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a balance check help with fraud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Fake clients usually keep nothing in the account, so requiring a balance check tends to turn them away at signup, and an empty account shows up before you transmit. A fraudster could fund the account and pull the money at the last minute, but it’s not likely, and the balance check is one tool in your fraud defenses."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a balance check guarantee the client’s debit will clear?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It shows whether the money was there when you checked. Balances can change before the debit settles. It lowers the chance of a bounce; it doesn’t remove it."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --cream:#F6F1E4; --paper:#FBF8F0; --sand:#ECE5D3; --line:#DDD5C3; --line-2:#BDB29A;
+  --forest:#0E5A2A; --forest-dark:#0A4420; --ink:#0F2419; --ink-2:#0A1A12;
+  --text:#1C241F; --muted:#4A564E; --mint:#6FBF8E; --mist:#C8D3CA;
+  --red:#B42318; --amber:#7A4705;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--forest)}a:hover{color:var(--forest-dark)}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3.serif{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;letter-spacing:-.012em}
+h2{font-size:clamp(36px,4.2vw,54px);line-height:1.05}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans);transition:background-color .18s,color .18s,border-color .18s}
+.btn svg{transition:transform .18s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--forest);color:var(--paper)}
+.btn-primary:hover{background:var(--forest-dark);color:var(--paper)}
+.btn-quiet{color:var(--ink);font-weight:500;padding:0 6px;border-radius:6px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:6px}
+.btn-quiet:hover{color:var(--forest);text-decoration-color:var(--forest)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,241,228,.96);border-bottom:1px solid var(--line)}
+.nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.04em;font-size:18px}
+.brand img{width:36px;height:40px}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:16px}
+.nav-links a{color:var(--text);text-decoration:none}
+.nav-links a:hover{color:var(--forest)}
+.nav-links .btn{min-height:44px;padding:0 20px;font-size:15px;color:var(--paper)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+
+/* Hero */
+.hero{padding:88px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:72px;align-items:center}
+.hero .sub{font-size:17px;font-weight:500;color:var(--forest);margin-bottom:20px}
+.hero h1{font-size:clamp(48px,6.2vw,84px);line-height:.98;margin:0 0 28px}
+.hero h1 em{color:var(--forest)}
+.hero .lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:540px;margin-bottom:36px}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hero-ctas .btn-quiet{min-height:auto;padding:4px 2px}
+.hero-art img{width:100%;height:auto;border-radius:24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:88px;border-top:1px solid var(--ink)}
+.facts div{padding:22px 28px 26px 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;color:var(--ink);margin-bottom:6px}
+
+/* Problem */
+.problem{background:var(--ink);color:var(--cream);margin-top:96px;padding:104px 0 112px}
+.problem .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+.problem h2{color:var(--cream)}
+.problem .note{margin-top:24px;color:var(--mist);font-size:17px;max-width:400px}
+.timeline{list-style:none;margin:0;padding:0;counter-reset:t}
+.timeline li{counter-increment:t;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-top:1px solid #2A4A38;font-size:19px;line-height:1.45;color:var(--cream)}
+.timeline li::before{content:"0" counter(t);font-family:var(--mono);font-size:14px;color:var(--mist);padding-top:4px}
+.timeline li.bad{color:#F2C9C2}
+.timeline li.fix{border-top:2px solid var(--mint);color:var(--mint);font-weight:500}
+.timeline li.fix::before{content:"→";font-family:var(--sans);font-size:20px;color:var(--mint);padding-top:0}
+
+/* Today */
+.today{padding:128px 0 96px}
+.today .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px;align-items:start}
+.today .intro{position:sticky;top:120px}
+.today .intro p{margin-top:20px;color:var(--muted);font-size:18px;max-width:340px}
+.list{margin:0;border-top:1px solid var(--ink)}
+.list div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.list dt{font-weight:600;color:var(--ink);font-size:18px;line-height:1.4}
+.list dd{margin:0;color:var(--muted)}
+
+/* Product figure */
+.product{background:var(--sand);padding:72px 0 64px}
+.product figure{margin:0}
+.product figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.app{border-radius:16px;background:var(--paper);border:1px solid #D3CAB5;padding:28px;box-shadow:0 1px 0 rgba(15,36,25,.04),0 24px 48px -28px rgba(15,36,25,.25)}
+.app h3{margin:0 0 6px;font-size:20px;color:var(--ink)}
+.app .sub{margin:0;font-size:15px;color:var(--muted)}
+.filemeta{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.filemeta code{font-family:var(--mono);font-size:14px;color:var(--ink)}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid;white-space:nowrap}
+.b-ok{background:#EEF6F0;color:var(--forest);border-color:#7FBF95}
+.b-bad{background:#FDF1EF;color:var(--red);border-color:#E88F85}
+.b-warn{background:#FDF5E4;color:var(--amber);border-color:#D9A441}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:20px 0}
+.tile{padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #E4DCC9}
+.tile small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.tile b{display:block;font-size:26px;font-weight:600;color:var(--ink);margin-top:6px}
+.tabs{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#fff;border:1px solid #E4DCC9;flex-wrap:wrap}
+.tabs .pill-bg{position:absolute;top:4px;left:4px;height:40px;border-radius:9px;background:var(--forest);transition:left .22s cubic-bezier(.3,.7,.2,1),width .22s cubic-bezier(.3,.7,.2,1);z-index:0}
+.tabs button{position:relative;z-index:1;min-height:40px;padding:0 22px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:color .18s}
+.tabs button[aria-pressed="true"]{color:var(--paper);font-weight:600}
+.no-js .tabs button[aria-pressed="true"]{background:var(--forest)}
+.filterbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;margin:16px 0;border-radius:12px;background:#fff;border:1px solid #E4DCC9}
+.filterbar label{font-size:14px;color:var(--muted)}
+.filterbar input{height:44px;width:200px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font:400 14px var(--sans)}
+.filterbar .spacer{flex:1}
+.sbtn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font:500 14px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sbtn.primary{background:var(--forest);border-color:var(--forest);color:var(--paper);font-weight:600}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #E4DCC9;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
+th{background:#F3EEE1;text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;font-weight:500;color:var(--muted);padding:14px 16px;white-space:nowrap}
+td{padding:13px 16px;border-top:1px solid #ECE5D5;color:var(--muted);white-space:nowrap}
+td.cust{font-weight:500;color:var(--ink)}
+td.num{font-family:var(--mono);color:var(--ink)}
+td.short{font-family:var(--mono);color:var(--red)}
+td .none{color:#9AA39C}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid #ECE5D5;background:var(--paper);font-size:14px;color:var(--muted)}
+.tfoot strong{color:var(--ink)}
+
+/* How */
+.how{padding:120px 0 0}
+.how-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:48px}
+.how-head p{color:var(--muted);font-size:18px;max-width:460px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.step{padding:28px 36px 0}
+.step:first-child{padding-left:0}
+.step:last-child{padding-right:0}
+.step+.step{border-left:1px solid var(--line)}
+.step .n{font-family:var(--serif);font-size:64px;line-height:1;color:var(--forest)}
+.step h3{font-size:20px;font-weight:600;color:var(--ink);margin:12px 0 8px}
+.step p{color:var(--muted)}
+
+/* Demo */
+.demo{padding:112px 0 0}
+.demo-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end;margin-bottom:36px}
+.demo-head h2 em{color:var(--forest)}
+.demo-head p{color:var(--muted);font-size:18px}
+.demo-frame{background:var(--ink);border-radius:22px;padding:10px;box-shadow:0 30px 60px -30px rgba(15,36,25,.45)}
+.demo-frame video{display:block;width:100%;height:auto;border-radius:14px;background:var(--ink)}
+.demo-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-top:16px}
+.demo-note{font-size:14px;color:var(--muted)}
+.demo-summary{flex-basis:100%;max-width:760px}
+.demo-summary summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:15px;font-weight:500;color:var(--forest)}
+.demo-summary summary::-webkit-details-marker{display:none}
+.demo-summary summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.demo-summary[open] summary::after{transform:rotate(45deg)}
+.demo-summary ol{margin:16px 0 0;padding:0 0 0 22px;font-size:16px;color:var(--muted)}
+.demo-summary li{margin:0 0 8px}
+
+/* Coming next */
+.next{padding:128px 0 0}
+.next-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;padding:56px;border:1px dashed var(--line-2);border-radius:24px;background:var(--paper)}
+.next-panel .intro p{margin-top:18px;color:var(--muted)}
+.next-panel .intro a{display:inline-block;margin-top:24px;font-weight:500}
+.next-list{list-style:none;margin:0;padding:0}
+.next-list li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.next-list li:first-child{padding-top:4px}
+.next-list li:last-child{border-bottom:0;padding-bottom:0}
+.next-list h3{font-size:19px;font-weight:600;color:var(--ink);margin:0}
+.next-list p{grid-column:1 / -1;color:var(--muted)}
+.status-tag{align-self:center;font-size:13px;font-weight:500;color:var(--amber);background:#FBF0DA;border-radius:999px;padding:3px 12px;white-space:nowrap}
+
+/* Who it's for */
+.serve{padding:128px 0 128px}
+.serve .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px;align-items:start}
+.serve .intro p{margin-top:20px;color:var(--muted);font-size:18px;max-width:340px}
+.who-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.who-list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.who-list h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;color:var(--ink);margin:0}
+.who-list p{color:var(--muted);padding-top:4px}
+
+/* Contact */
+.contact{position:relative;overflow:hidden;background:var(--ink);color:var(--cream);padding:112px 0}
+.contact::before{content:"";position:absolute;left:-260px;top:-180px;width:1100px;height:1100px;background:url("/assets/contact-bg.svg") no-repeat center/contain;pointer-events:none;opacity:.8}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:80px;align-items:center}
+.contact h2{color:var(--cream);font-size:clamp(44px,5.6vw,72px);line-height:1;max-width:540px}
+.contact h2 em{color:var(--mint)}
+.contact .intro{margin:24px 0 20px;max-width:460px;font-size:18px;color:var(--mist)}
+.contact .mail{color:var(--mint);font-size:17px}
+.contact .mail:hover{color:#9FD8B4}
+.form-card{padding:40px;border-radius:20px;background:var(--cream);color:var(--text)}
+.form-card h3{margin:0 0 20px;font-size:22px;font-weight:600;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{font-size:14px;font-weight:500}
+.field input,.field textarea{width:100%;height:50px;padding:0 16px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper);font:400 16px var(--sans);color:var(--text)}
+.field textarea{height:116px;padding:14px 16px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--forest);outline-offset:1px}
+.form-card .btn{width:100%;min-height:52px}
+.form-card .btn:disabled{opacity:.6;cursor:wait}
+.status{margin:16px 0 0;font-size:15px;line-height:1.5;min-height:1px}
+.status.ok{color:var(--forest)}
+.status.err{color:var(--red)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Footer */
+.footer{background:var(--ink-2);color:#A9B8AD;font-size:14px}
+.footer .wrap{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+.footer b{color:var(--cream);letter-spacing:.04em;margin-right:12px}
+.footer nav{display:flex;gap:0 28px;flex-wrap:wrap}
+.footer nav a{display:inline-block;padding:10px 0}
+.footer a{color:#A9B8AD;text-decoration:none}
+.footer a:hover{color:var(--cream)}
+
+/* Responsive */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-art{max-width:600px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .problem .wrap,.today .wrap,.serve .wrap,.next-panel{grid-template-columns:1fr;gap:40px}
+  .today .intro{position:static}
+  .contact .wrap{grid-template-columns:1fr;gap:48px}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .menu-toggle{display:inline-flex}
+  .nav-links{position:absolute;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:var(--cream);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(15,36,25,.35);transform-origin:top right;transform:scale(.96);opacity:0;visibility:hidden;transition:transform .18s ease-out,opacity .18s ease-out,visibility 0s .18s}
+  .nav-links.open{transform:none;opacity:1;visibility:visible;transition:transform .18s ease-out,opacity .18s ease-out}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav-links .btn{margin-top:16px;border-bottom:0}
+  .hero{padding:48px 0 0}
+  .facts{grid-template-columns:1fr;margin-top:56px}
+  .facts div,.facts div+div{padding:18px 0;border-left:0}
+  .facts div+div{border-top:1px solid var(--line)}
+  .problem{margin-top:64px;padding:64px 0}
+  .timeline li{grid-template-columns:44px 1fr;font-size:17px}
+  .today{padding:80px 0 64px}
+  .list div,.who-list li{grid-template-columns:1fr;gap:6px}
+  .product{padding:40px 0}
+  .app{padding:18px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filterbar input{width:100%}
+  .filterbar .spacer{display:none}
+  .how{padding:80px 0 0}
+  .how-head,.demo-head{grid-template-columns:1fr;gap:16px}
+  .steps{grid-template-columns:1fr}
+  .step,.step:first-child,.step:last-child{padding:24px 0}
+  .step+.step{border-left:0;border-top:1px solid var(--line)}
+  .demo{padding:72px 0 0}
+  .demo-frame{padding:6px;border-radius:14px}
+  .demo-frame video{border-radius:9px}
+  .next{padding:80px 0 0}
+  .next-panel{padding:28px 22px}
+  .serve{padding:80px 0}
+  .contact{padding:72px 0}
+  .form-card{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<style>
+/* Nacha page */
+.crumbs{padding-top:28px;font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--forest)}
+.crumbs span{margin:0 8px;color:var(--line-2)}
+.n-hero{padding:48px 0 88px}
+.n-hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:start}
+.n-hero .sub{font-size:17px;font-weight:500;color:var(--forest);margin-bottom:20px}
+.n-hero h1{font-size:clamp(44px,5.4vw,72px);line-height:1;margin:0 0 26px}
+.n-hero h1 em{color:var(--forest)}
+.n-hero .lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:600px}
+.updated{margin-top:28px;font-size:14px;color:var(--muted)}
+.updated b{color:var(--ink);font-weight:500}
+.dl-card{position:sticky;top:104px;padding:32px;border-radius:20px;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 48px -32px rgba(15,36,25,.35)}
+.dl-card .doc{display:flex;gap:16px;align-items:flex-start;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.doc-thumb{flex:0 0 56px;height:72px;border-radius:6px;background:#fff;border:1px solid var(--line);box-shadow:3px 3px 0 var(--sand);position:relative}
+.doc-thumb::before{content:"";position:absolute;left:10px;right:10px;top:12px;height:4px;background:var(--forest);border-radius:2px}
+.doc-thumb::after{content:"";position:absolute;left:10px;right:16px;top:24px;height:30px;background:repeating-linear-gradient(to bottom,var(--line) 0 2px,transparent 2px 7px)}
+.dl-card h2{font-family:var(--sans);font-size:19px;font-weight:600;line-height:1.3;letter-spacing:0}
+.dl-card .doc p{margin-top:6px;font-size:15px;color:var(--muted)}
+.dl-card .field input{background:#fff}
+.dl-card .btn{width:100%;min-height:52px}
+.dl-card .fine{margin-top:14px;font-size:13px;color:var(--muted)}
+.dl-done{display:none}
+.dl-card.done form{display:none}
+.dl-card.done .dl-done{display:block}
+.dl-done p{color:var(--muted);margin:0 0 18px}
+.dl-done .btn svg{transition:transform .18s}
+.dl-done .btn:hover svg{transform:translateY(2px)}
+
+.facts-band{background:var(--ink);color:var(--cream);padding:88px 0 96px}
+.facts-band h2{color:var(--cream);max-width:720px;margin-bottom:40px}
+.phase-table{width:100%;border-collapse:collapse;min-width:0;font-size:17px}
+.phase-table th,.phase-table td{text-align:left;vertical-align:top;padding:22px 24px 22px 0;border-top:1px solid #2A4A38;white-space:normal;background:none;font-family:var(--sans);letter-spacing:0}
+.phase-table thead td{border-top:0}
+.phase-table thead th{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--cream);border-top:0;padding-top:0}
+.phase-table tbody th{width:22%;font-size:15px;font-weight:500;color:var(--mist)}
+.phase-table td{color:var(--cream);line-height:1.5}
+.phase-table .muted{color:var(--mist);font-size:15px}
+.tps-note{margin-top:36px;padding-top:28px;border-top:2px solid var(--mint);display:grid;grid-template-columns:44px 1fr;gap:16px;font-size:19px;line-height:1.5;color:var(--mint)}
+.tps-note::before{content:"→";font-size:20px}
+
+.fit{margin-top:112px;background:var(--sand);padding:88px 0}
+.fit .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}
+.fit h2 em{color:var(--forest)}
+.fit .intro p{margin-top:18px;color:var(--muted);font-size:18px}
+.fit .intro .btn{margin-top:28px}
+.results{border-radius:16px;background:var(--paper);border:1px solid #D3CAB5;overflow:hidden}
+.results-row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px 24px;border-top:1px solid var(--line);align-items:start}
+.results-row:first-child{border-top:0}
+.results-row p{color:var(--muted)}
+.results-row p b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.controls{margin-top:24px;font-size:16px;color:var(--muted)}
+.controls strong{color:var(--ink)}
+.limits{margin-top:20px;padding:18px 22px;border:1px dashed var(--line-2);border-radius:12px;color:var(--muted);font-size:15px;background:rgba(251,248,240,.6)}
+.limits b{color:var(--ink)}
+
+.faq{padding:112px 0 112px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px;align-items:start}
+.faq-list{border-top:1px solid var(--ink)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font-weight:600;font-size:18px;color:var(--ink)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:0 0 9px;height:9px;border-right:1.5px solid var(--forest);border-bottom:1.5px solid var(--forest);transform:rotate(45deg) translateY(-3px);transition:transform .18s}
+.faq-list details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq-list details p{padding:0 48px 22px 0;color:var(--muted);max-width:680px}
+
+.n-cta{background:var(--ink);color:var(--cream);padding:96px 0;position:relative;overflow:hidden}
+.n-cta::before{content:"";position:absolute;right:-300px;top:-260px;width:1000px;height:1000px;background:url("/assets/contact-bg.svg") no-repeat center/contain;opacity:.6;pointer-events:none}
+.n-cta .wrap{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+.n-cta h2{color:var(--cream);max-width:640px}
+.n-cta h2 em{color:var(--mint)}
+.n-cta p{margin-top:16px;color:var(--mist);font-size:18px;max-width:560px}
+.n-cta .ctas{display:flex;gap:16px 24px;flex-wrap:wrap;align-items:center}
+.n-cta .btn-light{background:var(--cream);color:var(--ink)}
+.n-cta .btn-light:hover{background:#fff;color:var(--ink)}
+.n-cta .btn-quiet{color:var(--cream);text-decoration-color:#4C6B59}
+.n-cta .btn-quiet:hover{color:var(--mint);text-decoration-color:var(--mint)}
+
+.sources{padding:40px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sources .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:96px}
+.sources h2{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);letter-spacing:0}
+.sources ul{margin:0 0 16px;padding:0;list-style:none}
+.sources li{padding:4px 0}
+.sources p{max-width:680px}
+
+@media (max-width:1100px){
+  .n-hero .wrap,.fit .wrap,.faq .wrap,.sources .wrap{grid-template-columns:1fr;gap:40px}
+  .dl-card{position:static}
+  .dl-card{max-width:560px}
+}
+@media (max-width:860px){
+  .n-hero{padding:32px 0 64px}
+  .facts-band{padding:64px 0}
+  .phase-table thead{display:none}
+  .phase-table tr{display:block;padding:18px 0;border-top:1px solid #2A4A38}
+  .phase-table th,.phase-table td{display:block;border:0;padding:4px 0}
+  .phase-table tbody th{width:auto}
+  .phase-table td::before{content:attr(data-label);display:block;font-family:var(--serif);font-size:22px;color:var(--mint);margin-top:8px}
+  .fit{margin-top:72px;padding:56px 0}
+  .results-row{grid-template-columns:1fr;gap:8px}
+  .faq{padding:72px 0}
+  .faq-list details p{padding-right:0}
+  .n-cta{padding:64px 0}
+}
+
+/* Rule + bank sections (v2) */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:48px}
+.sec-head p{color:var(--muted);font-size:18px;max-width:480px}
+.rule-sec{padding:112px 0 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.compare .col{padding:32px 40px 36px 0}
+.compare .col-no{padding:32px 0 36px 40px;border-left:1px solid var(--line)}
+.compare h3{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:var(--ink);margin:0 0 18px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%}
+.col-yes .mark{background:#E3EDE3;color:var(--forest)}
+.col-no .mark{background:#EEE8DA;color:#7C7462}
+.compare ul{list-style:none;margin:0;padding:0}
+.compare li{padding:10px 0;color:var(--muted)}
+.compare li strong{color:var(--ink);font-weight:600}
+.col-no li strong{font-weight:500}
+.col-note{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2);font-size:15px;color:var(--ink)}
+
+.pretenses{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;padding:64px 0}
+.pretenses h3,.payroll-desc h3{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 12px}
+.pretenses-text p{color:var(--muted);max-width:460px}
+.pretenses-text p+p{margin-top:12px}
+.pretenses-text strong{color:var(--ink);font-weight:600}
+.email{margin:0}
+.email-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 24px 48px -30px rgba(15,36,25,.35);transform:rotate(-.6deg)}
+.email-meta{font-size:14px;color:var(--ink);border-bottom:1px solid #ECE5D5;padding-bottom:12px;margin-bottom:14px}
+.email-meta div{display:grid;grid-template-columns:64px minmax(0,1fr);padding:2px 0;overflow-wrap:anywhere}
+.email-meta span{color:var(--muted)}
+.email-card > p{font-size:16px;color:var(--text);line-height:1.55}
+.flags{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed #E3D9C3;display:grid;gap:8px}
+.flags li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--red)}
+.flags b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;height:22px;border-radius:50%;background:#FDF1EF;border:1px solid #E88F85;font-size:12px;font-weight:600}
+.email figcaption{margin-top:14px;font-size:13px;color:var(--muted)}
+
+.payroll-desc{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:32px 36px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.payroll-desc p{color:var(--muted);max-width:640px}
+.field-visual{display:flex;gap:4px}
+.field-visual span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:38px;border-radius:6px;background:#fff;border:1px solid var(--line-2);font-family:var(--sans);font-weight:600;font-size:16px;color:var(--forest)}
+.field-visual .blank{border-style:dashed;background:transparent}
+
+.bank-sec{padding:112px 0 0}
+.bank-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.bank-grid li{padding:28px 32px 32px 0;border-bottom:1px solid var(--line)}
+.bank-grid li:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.bank-grid .n{display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--forest);margin-bottom:14px}
+.bank-grid h3{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.bank-grid p{color:var(--muted);font-size:16px}
+.bank-foot{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:28px}
+.bank-foot p{color:var(--muted)}
+.bank-foot a{font-weight:500;white-space:nowrap}
+
+@media (max-width:1100px){
+  .pretenses{grid-template-columns:minmax(0,1fr);gap:36px}
+  .bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bank-grid li:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .bank-grid li:nth-child(2n){padding-left:28px;border-left:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+  .rule-sec,.bank-sec{padding:72px 0 0}
+  .compare{grid-template-columns:1fr}
+  .compare .col,.compare .col-no{padding:24px 0}
+  .compare .col-no{border-left:0;border-top:1px solid var(--line)}
+  .pretenses{padding:48px 0}
+  .email-card{transform:none}
+  .payroll-desc{grid-template-columns:1fr;gap:20px;padding:24px 20px}
+  .field-visual span{width:24px;height:34px;font-size:14px}
+  .bank-grid{grid-template-columns:1fr}
+  .bank-grid li,.bank-grid li:nth-child(2n){padding:22px 0;border-left:0}
+  .bank-grid .n{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.email-card{transform:none}}
+</style>
+<style>
+/* Prevent bounced payroll page */
+.pv-hero{padding:40px 0 72px}
+.pv-hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
+.pv-hero .side{padding-top:44px}
+.pv-hero h1{font-size:clamp(42px,5vw,66px);line-height:1.02;margin:0}
+.pv-hero h1 em{color:var(--forest)}
+.pv-hero .sub{font-size:17px;font-weight:500;color:var(--forest);margin-bottom:20px}
+.pv-hero .lead{font-size:19px;line-height:1.55;color:var(--muted)}
+.nowrap{white-space:nowrap}
+.pv-hero .lead{margin-top:0}
+.pv-hero .side{padding-bottom:10px}
+.pv-hero .side .hero-ctas{margin-top:28px}
+.pv-hero .updated{margin-top:28px}
+
+.cmp-sec{padding:0 0 24px}
+.cmp-wrap{border-top:1px solid var(--ink)}
+.cmp{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.5}
+.cmp th,.cmp td{white-space:normal;min-width:0;background:none;font-family:var(--sans);letter-spacing:0;border-top:0}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:22px 24px 24px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font-size:14px;font-weight:500;color:var(--muted);padding-top:16px;padding-bottom:14px}
+.cmp tbody th{width:22%;font-weight:400}
+.cmp tbody th b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;color:var(--ink)}
+.cmp tbody th span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.cmp td{color:var(--muted);width:26%}
+.cmp td:last-child{padding-right:0}
+.cmp tr.ours th b{color:var(--forest)}
+.cmp tr.ours{background:rgba(18,82,48,.05)}
+.cmp tr.ours th{padding-left:16px;border-left:3px solid var(--forest)}
+.cmp-note{margin-top:20px;font-size:15px;color:var(--muted);max-width:760px}
+
+.pick{padding:120px 0 0}
+.pick .intro{max-width:720px;margin-bottom:44px}
+.pick .intro p{margin-top:18px;color:var(--muted);font-size:18px;max-width:560px}
+.pick-list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.pick-list div{padding:26px 0 30px;border-top:1px solid var(--ink)}
+.pick-list dt{font-size:19px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.pick-list dd{margin:0;color:var(--muted);font-size:17px}
+.pick-list dd strong{color:var(--ink);font-weight:600}
+
+.stack{padding:112px 0 0}
+.stack-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding:44px 48px;border-radius:20px;background:var(--ink);color:var(--cream)}
+.stack-box h2{color:var(--cream);font-size:clamp(30px,3.2vw,42px)}
+.stack-box p{color:var(--mist);font-size:17px}
+.stack-box p + p{margin-top:14px}
+.stack-box strong{color:var(--cream);font-weight:600}
+
+.why{padding:112px 0 0}
+.why h2{max-width:720px;margin-bottom:40px}
+.why-list{margin:0;border-top:1px solid var(--ink)}
+.why-list div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding:28px 0 30px;border-bottom:1px solid var(--line)}
+.why-list dt{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.12;color:var(--ink)}
+.why-list dd{margin:0;font-size:18px;color:var(--muted);max-width:580px;padding-top:4px}
+.why-list dd strong{color:var(--ink);font-weight:600}
+@media (max-width:860px){.why{padding:72px 0 0}.why h2{margin-bottom:24px}.why-list div{grid-template-columns:1fr;gap:10px;padding:22px 0 24px}.why-list dt{font-size:26px}}
+.pv-fit{margin-top:112px}
+#bp-form button[type=submit]{position:relative;overflow:hidden;isolation:isolate}
+#bp-form button[type=submit]::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--mint);z-index:-1;transition:width 2.4s cubic-bezier(.1,.6,.2,1)}
+#bp-form button.sending::after{width:88%}
+#bp-form button.sent::after{width:100%;transition:width .25s ease-out}
+@media (prefers-reduced-motion:reduce){#bp-form button[type=submit]::after{display:none}}
+
+@media (max-width:1100px){
+  .pv-hero .wrap,.stack-box{grid-template-columns:1fr;gap:28px}
+  .pv-hero .side{padding:0}
+}
+@media (max-width:860px){
+  .pv-hero{padding:24px 0 48px}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto}
+  .cmp tr{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+  .cmp th,.cmp td{border:0;padding:0}
+  .cmp tbody th,.cmp td{width:auto}
+  .cmp tbody th b{font-size:25px}
+  .cmp td{margin-top:12px;font-size:16px}
+  .cmp td::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+  .cmp tr.ours{background:none;padding-left:14px;border-left:3px solid var(--forest)}
+  .cmp tr.ours th{padding-left:0;border-left:0}
+  .pick{padding:80px 0 0}
+  .pick-list{grid-template-columns:1fr}
+  .pick-list div{border-top:1px solid var(--line)}
+  .pick-list div:first-child{border-top:1px solid var(--ink)}
+  .stack{padding:72px 0 0}
+  .stack-box{padding:30px 24px}
+  .pv-fit{margin-top:72px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/achdefender-logo-mark.png" alt="" width="36" height="40">ACH DEFENDER</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/#features">What it does</a>
+      <a href="/#how">How it works</a>
+      <a href="/nacha-fraud-monitoring-payroll">Nacha fraud monitoring</a>
+      <a href="/#serve">Who it's for</a>
+      <a class="btn btn-primary" href="#contact">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap crumbs"><a href="/">Home</a><span>/</span>Preventing bounced payroll</div>
+
+<section class="pv-hero">
+  <div class="wrap">
+    <div>
+      <p class="sub">Preventing bounced payroll, for payroll service bureaus</p>
+      <h1>Prefund, pull a wire, debit early, set a limit, or <em>check first.</em></h1>
+    </div>
+    <div class="side">
+      <p class="lead">You already know what a bounced client payroll costs. The usual fixes either squeeze your clients’ cash, cost you the sale, or still leave you holding the risk. Here’s how the five common ones compare, and why we built the fifth.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Request a 15-minute walkthrough
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-quiet" href="#compare">See the comparison</a>
+      </div>
+      <p class="updated"><b>Updated December 2026</b> · By The ACH Defender Team · <span class="nowrap">6-minute read</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="cmp-sec" id="compare" aria-label="Five ways to protect against bounced client payroll, compared">
+  <div class="wrap">
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">Option</th><th scope="col">How it protects you</th><th scope="col">What it asks of the client</th><th scope="col">What it leaves open</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><b>Prefunding</b><span>Client pays before you run payroll</span></th>
+            <td data-label="How it protects you">The money is in your hands before any employee is paid. As close to certain as it gets.</td>
+            <td data-label="What it asks of the client">Staying a full payroll ahead, permanently. Newer and thinner-margin businesses want to hold their cash as long as they can, and this takes it away.</td>
+            <td data-label="What it leaves open">Lost sales. Asking a prospect to prefund is one of the fastest ways to lose them to a provider who doesn’t.</td>
+          </tr>
+          <tr>
+            <th scope="row"><b>Reverse wire</b><span>You draw the funds by wire</span></th>
+            <td data-label="How it protects you">You don’t release employee pay until the wire has arrived, and an arrived wire can’t come back for insufficient funds the way an ACH debit can.</td>
+            <td data-label="What it asks of the client">A drawdown agreement with their bank, which is hard to set up, only some banks support, and costs more than ACH.</td>
+            <td data-label="What it leaves open">Lost prospects. Requiring a reverse wire often ends the conversation with a new client before it starts.</td>
+          </tr>
+          <tr>
+            <th scope="row"><b>Debit early</b><span>Pull the debit days before payday</span></th>
+            <td data-label="How it protects you">Bureaus often debit about four business days before the check date, so an insufficient-funds return can come back before anyone is paid.</td>
+            <td data-label="What it asks of the client">Their money leaves days before payday, every payroll. Same cash squeeze as prefunding.</td>
+            <td data-label="What it leaves open">It only works if you hold the credits until the return window passes. Once they’re sent, they can’t be called back.</td>
+          </tr>
+          <tr>
+            <th scope="row"><b>Exposure limits</b><span>A cap on each client’s debits</span></th>
+            <td data-label="How it protects you">Caps how much any one client can run, and flags a payroll that’s far bigger than normal.</td>
+            <td data-label="What it asks of the client">Nothing day to day, until a payroll goes over the limit and needs approval or other funding.</td>
+            <td data-label="What it leaves open">On its own, not much. A cap doesn’t keep an account from bouncing; it only limits how big the bounce is.</td>
+          </tr>
+          <tr class="ours">
+            <th scope="row"><b>Balance check</b><span>What ACH Defender does: checks the account before you transmit</span></th>
+            <td data-label="How it protects you">You see which client accounts can’t cover their debit before you send the file, while there’s still time to hold that payroll and call.</td>
+            <td data-label="What it asks of the client">A one-time, read-only connection to their bank account. Their cash stays where it is until payday, and nothing changes about how they pay.</td>
+            <td data-label="What it leaves open">The gap between the check and settlement. Money can move in that window, but it seldom does, and the check should be a layer of defense in your arsenal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="stack-box">
+      <h2 id="stack-h">Limits aren’t optional if you’re a Third-Party Sender.</h2>
+      <div>
+        <p>If your bureau acts as a Third-Party Sender, which many do depending on their bank agreements, the Nacha Rules require you to <strong>set, enforce and periodically review exposure limits</strong> for your clients, and to watch origination and return activity across settlement dates.</p>
+        <p>A limit decides how big a bounce can get. It doesn’t tell you the money isn’t there. That’s what a balance check before every run is for: it shows you the shortfall while there’s still time to hold the payroll and call the client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h">Why ACH Defender.</h2>
+    <dl class="why-list">
+      <div><dt>It leaves your client’s cash alone.</dt><dd>No prefunding, no early debit, no wire setup. The money stays in their account until payday, so you never have to ask a prospect for something that costs you the sale.</dd></div>
+      <div><dt>It runs when you’re ready.</dt><dd>Run it on the check date, the day before, or right before you submit the ACH file. It’s low cost, and it fits around the schedule you already have.</dd></div>
+      <div><dt>It turns away empty accounts.</dt><dd>Fake clients usually keep nothing in the account, and most won’t sign up at all once a balance check is required. A fraudster could fund the account and pull the money at the last minute, but it’s not likely, and the balance check is <strong>one tool in your fraud defenses</strong>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="fit pv-fit" aria-labelledby="fit">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="fit">How the balance check works.</h2>
+      <p>Upload the NACHA file you already create. ACH Defender finds each client debit, checks the live balance in that client’s bank account, and gives you a result for every line before any money moves. It works with any payroll software that produces a NACHA file.</p>
+      <a class="btn btn-primary" href="#contact">Request a 15-minute walkthrough
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div>
+      <div class="results">
+        <div class="results-row"><span><span class="badge b-ok">Sufficient</span></span><p><b>The balance covered the debit when checked.</b>Release under your normal controls. Balances can change before the debit settles.</p></div>
+        <div class="results-row"><span><span class="badge b-bad">Insufficient</span></span><p><b>The balance won’t cover the debit.</b>Hold that client’s payroll and call them before employee credits go out.</p></div>
+        <div class="results-row"><span><span class="badge b-warn">Unmatched</span></span><p><b>No balance could be matched to this debit.</b>Usually the client hasn’t connected their bank yet. Follow your standard process for that client.</p></div>
+      </div>
+      <p class="controls">Clients connect their bank through a secure, read-only connection. ACH Defender and your team never receive their banking login.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq">
+  <div class="wrap">
+    <div><h2 id="faq">Common questions.</h2></div>
+    <div class="faq-list">
+      <details><summary>Why not just require every client to prefund?</summary><p>It’s the most certain option, but it asks clients to stay a full payroll ahead for good. That’s a real cash squeeze for newer and thinner-margin businesses, and requiring it costs you sales. A balance check gives you the warning without touching their cash.</p></details>
+      <details><summary>How long do we have to wait if we debit early?</summary><p>For insufficient or uncollected funds, the client’s bank must generally get the return to your bank by the opening of business on the second banking day after the debit’s settlement date. In practice, bureaus that debit early often pull it about four business days before the check date to leave room for that. If you send employee credits before then, an early debit doesn’t protect you, because sent credits can’t be recalled.</p></details>
+      <details><summary>Are exposure limits required for payroll bureaus?</summary><p>If your bureau is a Third-Party Sender, yes. The Nacha Rules require Third-Party Senders to set, enforce and periodically review exposure limits for their Originator clients. Your bank also sets limits on you.</p></details>
+      <details><summary>Is a reverse wire the same as prefunding?</summary><p>Not quite. With prefunding, the client sends you the money. With a reverse wire (also called a wire drawdown), the client authorizes you to pull the funds by wire, so you control the timing. Both get the money to you before employees are paid.</p></details>
+      <details><summary>Does a balance check help with fraud?</summary><p>Yes. Fake clients usually keep nothing in the account, so requiring a balance check tends to turn them away at signup, and an empty account shows up before you transmit. A fraudster could fund the account and pull the money at the last minute, but it’s not likely, and the balance check is one tool in your fraud defenses.</p></details>
+      <details><summary>Does a balance check guarantee the client’s debit will clear?</summary><p>No. It shows whether the money was there when you checked. Balances can change before the debit settles. It lowers the chance of a bounce; it doesn’t remove it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Check first. <em>Then</em> send the file.</h2>
+      <p class="intro">Tell us a little about your bureau and we’ll set up a 15-minute walkthrough. Low cost, nothing to install, and no change to how you run payroll.</p>
+      <a class="mail" href="mailto:info@achdefender.com">info@achdefender.com</a>
+    </div>
+    <div class="form-card">
+      <h3>Request a demo</h3>
+      <form id="bp-form" action="https://formspree.io/f/xvkgrwrp" method="POST">
+        <input type="hidden" name="_subject" value="New ACH Defender demo request (preventing bounced payroll page)">
+        <input type="hidden" name="source" value="prevent-bounced-payroll">
+        <div class="hp" aria-hidden="true"><label for="bp-gotcha">Leave this empty</label><input id="bp-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="bp-name">Name</label><input id="bp-name" type="text" name="name" placeholder="Jane Smith" autocomplete="name" required></div>
+        <div class="field"><label for="bp-email">Email</label><input id="bp-email" type="email" name="email" placeholder="jane@yourfirm.com" autocomplete="email" required></div>
+        <div class="field"><label for="bp-phone">Phone <span style="font-weight:400;opacity:.7">(optional)</span></label><input id="bp-phone" type="tel" name="phone" placeholder="(555) 123-4567" autocomplete="tel"></div>
+        <div class="field"><label for="bp-message">Message</label><textarea id="bp-message" name="message" placeholder="How many clients do you run payroll for?"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="status" id="bp-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sources" aria-labelledby="src">
+  <div class="wrap">
+    <h2 id="src">Sources</h2>
+    <div>
+      <ul>
+        <li><a href="https://www.nacha.org/news/why-are-exposure-limits-so-important-rmag-sees-several-reasons" rel="noopener">Nacha: Why are exposure limits so important? (exposure limit requirements for banks and Third-Party Senders)</a></li>
+        <li><a href="https://www.nacha.org/rules/third-party-sender-roles-and-responsibilities" rel="noopener">Nacha: Third-Party Sender roles and responsibilities</a></li>
+        <li><a href="https://www.nacha.org/system/files/2023-05/ACH%20Risk%20Management%202023%20-%20Proposed%20Modifications%20to%20the%20Rules%20-%20May%202%202023.pdf" rel="noopener">Nacha: Appendix Four return timeframes (2023 rules text)</a></li>
+        <li><a href="https://www.nacha.org/rules/risks-early-funds-availability" rel="noopener">Nacha: Risks of Early Funds Availability (no right to recall ACH credits)</a></li>
+      </ul>
+      <p>This page is general information, not legal or compliance advice. It doesn’t replace the Nacha Operating Rules, your bank agreement, or advice from your bank or a qualified ACH compliance professional. Rule details are current as of December 2026.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div><b>ACH DEFENDER</b>© <span id="year">2026</span> ACH Defender. All rights reserved.</div>
+    <nav aria-label="Footer"><a href="/#features">What it does</a><a href="/prevent-bounced-payroll" aria-current="page">Preventing bounced payroll</a><a href="/nacha-fraud-monitoring-payroll">Nacha fraud monitoring</a><a href="/#serve">Who it's for</a><a href="#contact">Contact</a><a href="/privacy">Privacy policy</a></nav>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile menu (grows from the menu button)
+(function(){
+  var t = document.querySelector('.menu-toggle'), m = document.getElementById('nav-links');
+  function set(open){ m.classList.toggle('open', open); t.setAttribute('aria-expanded', open); t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  t.addEventListener('click', function(){ set(!m.classList.contains('open')); });
+  m.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+
+// Demo request form -> Formspree
+(function(){
+  var form = document.getElementById('bp-form');
+  var status = document.getElementById('bp-status');
+  var button = form.querySelector('button[type="submit"]');
+  function track(evt, extra){
+    window.dataLayer = window.dataLayer || [];
+    var d = { event: evt, form_id: 'bp-form' };
+    for (var k in extra) d[k] = extra[k];
+    window.dataLayer.push(d);
+  }
+  // form_start: first time someone types in this form
+  var started = false;
+  form.addEventListener('input', function(){
+    if (started) return;
+    started = true;
+    track('form_start');
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    button.disabled = true; button.textContent = 'Sending…'; button.classList.remove('sent'); button.classList.add('sending');
+    status.className = 'status'; status.textContent = '';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function(res){
+        if (res.ok) return res;
+        // Read Formspree's error code, if it sent one
+        return res.json().catch(function(){ return {}; }).then(function(body){
+          var code = body && body.errors && body.errors[0] && body.errors[0].code;
+          var err = new Error('Request failed');
+          err.reason = 'http_' + res.status + (code ? '_' + code : '');
+          throw err;
+        });
+      })
+      .then(function(){
+        form.reset();
+        track('form_submit');
+        status.className = 'status ok';
+        status.textContent = "Thanks — your message was sent. We'll be in touch shortly.";
+      })
+      .catch(function(err){
+        track('form_error', { error_reason: (err && err.reason) || 'network' });
+        status.className = 'status err';
+        status.textContent = 'Your message could not be sent. Please try again, or email info@achdefender.com.';
+      })
+      .then(function(){
+        button.classList.remove('sending'); button.classList.add('sent');
+        setTimeout(function(){ button.classList.remove('sent'); button.disabled = false; button.textContent = 'Send message'; }, 400);
+      });
+  });
+})();
+</script>
+</body>
+</html>
