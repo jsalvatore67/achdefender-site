@@ -58,7 +58,8 @@ p{margin:0}
 .nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.04em;font-size:18px}
 .brand img{width:36px;height:40px}
-.nav-links{display:flex;align-items:center;gap:32px;font-size:16px}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:16px}
+.nav-links a,.brand{white-space:nowrap}
 .nav-links a{color:var(--text);text-decoration:none}
 .nav-links a:hover{color:var(--forest)}
 .nav-links .btn{min-height:44px;padding:0 20px;font-size:15px;color:var(--paper)}
@@ -94,6 +95,14 @@ p{margin:0}
 .policy p+p,.policy ul+p,.policy p+ul{margin-top:14px}
 .policy ul{margin:0;padding-left:22px}
 .policy li+li{margin-top:8px}
+/* Menu switches to the button before six items stop fitting on one line */
+@media (max-width:1180px){
+  .menu-toggle{display:inline-flex}
+  .nav-links{position:absolute;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:var(--cream);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(15,36,25,.35);transform-origin:top right;transform:scale(.96);opacity:0;visibility:hidden;transition:transform .18s ease-out,opacity .18s ease-out,visibility 0s .18s}
+  .nav-links.open{transform:none;opacity:1;visibility:visible;transition:transform .18s ease-out,opacity .18s ease-out}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav-links .btn{margin-top:16px;border-bottom:0}
+}
 @media (max-width:860px){
   body{font-size:16px}
   .wrap{padding:0 20px}
@@ -125,6 +134,7 @@ p{margin:0}
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="/#features">What it does</a>
       <a href="/#how">How it works</a>
+      <a href="/prevent-bounced-payroll">Why ACH Defender</a>
       <a href="/nacha-fraud-monitoring-payroll">Nacha fraud monitoring</a>
       <a href="/#serve">Who it's for</a>
       <a class="btn btn-primary" href="/#contact">Request a demo</a>
