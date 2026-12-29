@@ -144,6 +144,7 @@ p{margin:0}
 .problem .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
 .problem h2{color:var(--cream)}
 .problem .note{margin-top:24px;color:var(--mist);font-size:17px;max-width:400px}
+.problem .note a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .timeline{list-style:none;margin:0;padding:0;counter-reset:t}
 .timeline li{counter-increment:t;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-top:1px solid #2A4A38;font-size:19px;line-height:1.45;color:var(--cream)}
 .timeline li::before{content:"0" counter(t);font-family:var(--mono);font-size:14px;color:var(--mist);padding-top:4px}
@@ -382,7 +383,7 @@ td .none{color:#9AA39C}
   <div class="wrap">
     <div>
       <h2 id="problem-title">A bounced payroll debit usually shows up after the employees are paid.</h2>
-      <p class="note">By then the money is gone, and the bureau that sent the file is the one covering it.</p>
+      <p class="note">By then the money is gone, and the bureau that sent the file is the one covering it. <a href="/prevent-bounced-payroll">See how a balance check compares with prefunding, reverse wires and early debits.</a></p>
     </div>
     <ol class="timeline">
       <li>You send the client’s payroll in your NACHA file.</li>
@@ -560,7 +561,7 @@ td .none{color:#9AA39C}
 <footer class="footer">
   <div class="wrap">
     <div><b>ACH DEFENDER</b>© <span id="year">2026</span> ACH Defender. All rights reserved.</div>
-    <nav aria-label="Footer"><a href="#features">What it does</a><a href="#next">Coming next</a><a href="/nacha-fraud-monitoring-payroll">Nacha fraud monitoring</a><a href="#serve">Who it's for</a><a href="#contact">Contact</a><a href="/privacy">Privacy policy</a></nav>
+    <nav aria-label="Footer"><a href="#features">What it does</a><a href="/prevent-bounced-payroll">Preventing bounced payroll</a><a href="#next">Coming next</a><a href="/nacha-fraud-monitoring-payroll">Nacha fraud monitoring</a><a href="#serve">Who it's for</a><a href="#contact">Contact</a><a href="/privacy">Privacy policy</a></nav>
   </div>
 </footer>
 
